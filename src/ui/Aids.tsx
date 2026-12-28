@@ -20,7 +20,7 @@
 
 import { useMemo, type CSSProperties } from 'react'
 import type { Aid, AidEntry, AidIcon, Tutorial } from '../engine/types'
-import { bookOf } from '../engine/types'
+import { bookOf, voPrintedOn } from '../engine/types'
 import { voSpansFor } from '../engine/vo'
 import { Sheet } from './Sheet'
 import { Thumb } from './Visual'
@@ -43,7 +43,15 @@ export interface VoProps {
 /** La bascule de l'en-tête, ou rien si ce jeu n'a pas de glossaire. */
 export function voAction({ tutorial, way, onWay }: VoProps) {
   if (!tutorial.vo || !onWay) return undefined
-  return <VoButton language={tutorial.vo.language} way={way} onWay={onWay} compact />
+  return (
+    <VoButton
+      language={tutorial.vo.language}
+      printedOn={voPrintedOn(tutorial.vo)}
+      way={way}
+      onWay={onWay}
+      compact
+    />
+  )
 }
 
 /** Pictogramme d'une fiche. Défaut : le jeu de fiches. */

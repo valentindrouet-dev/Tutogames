@@ -17,6 +17,41 @@ comme complète.
 
 ---
 
+## v1.01 — 2026-12-28 — « Greenwood »
+
+### Ajouté
+
+- **Huitième tutoriel : *Greenwood*** (Feuerland Spiele, Manolis Zachariadis
+  et Christos Giannakoulas). 71 étapes en première partie, 14 en mise en
+  place, 8 en rappel, 6 à la reprise. Le jeu de base y est déroulé en entier :
+  la mise en place des 17 étapes, les cinq temps d'une manche, les quatre
+  actions de forêt, le sous-marin et son casse-tête de tuiles, les Menaces et
+  le décompte. La variante des clans est expliquée sans être dépliée.
+- **Six aides de jeu** : l'enjeu et le décompte avec le barème du solo ; les
+  cinq temps d'une manche, effet par effet ; les actions de forêt et les
+  règles de pose du sous-marin ; les quinze Menaces, une par une ; les effets
+  de Tour des trois manches ; les sept clans, du plus simple au plus corsé.
+  121 entrées d'index.
+- **Un glossaire qui marche à l'envers.** *Greenwood* se joue en français,
+  mais son PDF français n'était pas exploitable : les découpes viennent du
+  livret anglais. Le glossaire ne traduit donc pas la boîte du joueur, il
+  traduit les illustrations du tutoriel. 86 termes, et le bouton VO permet de
+  retrouver dans l'image ce qu'on vient de lire en français.
+
+### Modifié
+
+- `Vo.printedOn` : où le lecteur lit les mots du glossaire. Le bouton VO dit
+  désormais « comme sur votre matériel » ou « comme sur les illustrations de
+  ce tutoriel », selon le jeu, au lieu de supposer la première réponse.
+- Le texte des réglages ne nomme plus trois jeux en dur : il dit que plusieurs
+  jeux ont leur matériel — ou leurs illustrations — en anglais.
+- `GUIDE_CREATION_TUTO.md` : section « Quand ce sont les images qui sont en
+  anglais », et un encadré sur les faux amis d'un seul mot dans un glossaire
+  français — `Tour` → `Tower` aurait transformé « votre tour » en « votre
+  Tower ».
+
+---
+
 ## v1.00 — 2026-09-06 — « V2 sur les sept jeux »
 
 La V2 est déployée partout. Les sept tutoriels disent maintenant **pourquoi**

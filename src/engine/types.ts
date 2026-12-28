@@ -364,7 +364,7 @@ export interface Players {
 export interface VoTerm {
   /** Le terme tel que le tutoriel l'écrit. */
   fr: string
-  /** Le terme tel qu'il est imprimé sur la boîte du joueur, au singulier. */
+  /** Le terme tel qu'il est imprimé là où le joueur le lit, au singulier. */
   en: string
   /**
    * Le pluriel imprimé, quand un « s » ne suffit pas. Sert au mode « sur la
@@ -393,8 +393,24 @@ export interface Vo {
   language: string
   /** Édition à laquelle le glossaire correspond. */
   edition?: string
+  /**
+   * Où le joueur lit ces mots-là, au complément de lieu : « sur votre
+   * matériel » par défaut.
+   *
+   * Le cas ordinaire est une boîte en anglais et un tutoriel en français.
+   * Mais il arrive que ce soit l'inverse : *Greenwood* se joue en français,
+   * et ce sont les **illustrations de ce tutoriel** qui sont en anglais,
+   * faute d'un PDF français exploitable. Le glossaire sert alors à lire les
+   * images, et le dire autrement serait mentir au lecteur.
+   */
+  printedOn?: string
   /** Les termes, dans l'ordre où on les rencontre dans le jeu. */
   terms: VoTerm[]
+}
+
+/** Où le joueur lit les mots du glossaire. Défaut : sur son matériel. */
+export function voPrintedOn(vo: Vo): string {
+  return vo.printedOn ?? 'votre matériel'
 }
 
 /**

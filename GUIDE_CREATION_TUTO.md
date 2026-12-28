@@ -547,6 +547,7 @@ matériel et d'annexes de contenu. C'est ce qui donne, sur les sept tutoriels :
 | Jeu | Pages de règles | Étapes (1ʳᵉ partie) | Aides de jeu |
 |---|---|---|---|
 | *Expeditions* | 16 | 49 | 4 |
+| *Greenwood* | 32 | 71 | 6 |
 | *Rois de la Ruine* | 44 | 85 | 2 |
 | *Bitoku* | 32 | 84 | 5 |
 | *Nemesis* | 28 | 91 | 6 |
@@ -935,6 +936,10 @@ les deux modes de Pages). Pas de build manuel avant de pousser, mais un
 - [ ] Si le jeu a un glossaire VO : les noms de lieux et d'objets des aides de
       jeu y sont, et une recherche d'index en anglais sort bien l'entrée
       française.
+- [ ] Aucun terme d'un seul mot courant dans le glossaire sans l'avoir vérifié
+      au `grep` (voir l'encadré sur les faux amis).
+- [ ] Si les découpes ne viennent pas de l'édition que joue le lecteur,
+      `vo.printedOn` le dit et une étape du briefing le prévient.
 - [ ] Accents et guillemets français vérifiés.
 - [ ] `contentVersion` incrémentée si le contenu a changé.
 - [ ] `npm run crops` relancé si un rectangle a changé, et les découpes
@@ -1083,6 +1088,38 @@ mots : « guides de jeu en ligne », « retours de joueurs ».
 > étape `ext` à lui. Et `ref` d'une étape hors livret vaut `'Aucune — hors
 > livret'` : elle ne cite pas une page qu'elle ne suit pas.
 
+### Quand ce sont les images qui sont en anglais
+
+Le cas ordinaire est une boîte en anglais et un tutoriel en français. Il
+arrive que ce soit l'inverse : *Greenwood* se joue en français, mais son PDF
+français n'était pas exploitable, et les découpes viennent du livret anglais.
+
+Le glossaire sert alors dans l'autre sens — il ne traduit pas le matériel du
+joueur, il traduit **les illustrations du tutoriel**. Dites-le avec
+`vo.printedOn`, qui complète la phrase « comme sur … » du bouton VO :
+
+```ts
+vo: {
+  language: 'anglais',
+  edition: 'livret de règles anglais V2',
+  printedOn: 'les illustrations de ce tutoriel',
+  terms: [ … ],
+}
+```
+
+Sans ce champ, le bouton dit « comme sur votre matériel », ce qui serait faux.
+Ajoutez aussi une étape du briefing qui prévient : les images sont en anglais,
+le bouton VO fait le pont, et les noms français sont traduits et non relevés
+sur l'édition française — quelques-uns peuvent différer de la boîte.
+
+> **Attention aux faux amis quand vous écrivez un glossaire français.** La
+> comparaison se fait sur une forme normalisée, sans accent ni casse : un
+> terme d'un seul mot courant écrase tous ses homonymes. Dans *Greenwood*,
+> `Tour` → `Tower` aurait transformé « votre tour » en « votre Tower ». On
+> garde alors la forme longue (`action de Tour`, `jeton de Tour`) et on
+> renonce au mot seul. Relisez vos candidats d'un mot avec
+> `grep -oiE "[a-zéèê']+ <mot>s?\b"` avant de les ajouter.
+
 ### Le glossaire VO doit couvrir les aides de jeu
 
 Le surlignage et la bascule VO marchent **partout** : dans une étape, dans une
@@ -1133,6 +1170,7 @@ créditer la source ; il est affiché au joueur dans la fiche du jeu.
 | 2026-09-04 | v0.13 | Une seule typographie pour toute l'application : `titleFont`, `bodyFont`, `titleTransform`, `titleWeight` et `titleSpacing` sont retirés de `Theme`. Un jeu apporte ses couleurs et son rayon d'arrondi, plus sa police. |
 | 2026-09-05 | v0.16 | Les termes VO sont surlignés dans la consigne (`voSpansFor`, `VoText`, `VoScope`) et non plus listés dans une feuille : survol ou tape pour le terme original. Le bouton VO du bandeau devient une bascule, doublée d'un réglage. |
 | 2026-09-05 | v0.15 | Nouvelle étape « Écrire le glossaire VO » (`vo`, `voTermsIn`, bouton VO et drapeau sur l'accueil), pour les jeux dont le matériel n'est pas en français. Sixième tutoriel : *Tainted Grail : Rois de la Ruine*. |
+| 2026-12-28 | v1.01 | Huitième tutoriel : *Greenwood*. Nouveau cas de figure — le jeu est en français, les découpes viennent du livret anglais : `vo.printedOn` dit où le lecteur lit les mots du glossaire, et un encadré met en garde contre les faux amis d'un seul mot. |
 | 2026-09-06 | v1.00 | La V2 déployée sur les sept jeux : un `brief` chacun, 26 aides de jeu, 669 entrées d'index. La volumétrie se cale sur le nombre de pages du livret (trois à quatre étapes par page) plutôt que sur un chiffre fixe, et le tableau des sept tutoriels sert d'étalon. Le nombre d'aides passe à « 2 à 6, selon le jeu ». |
 | 2026-09-06 | v0.24 | Le surlignage et la bascule VO marchent dans tous les panneaux, chacun portant sa bascule dans son en-tête. L'index se cherche dans les deux langues (`IndexRow.printed`, `voPrintedIn`) : encadré « Le glossaire VO doit couvrir les aides de jeu ». `npm run vo` compte les termes des aides à part. |
 | 2026-09-05 | v0.23 | La V2 : un tutoriel couvre tout ce qui arrive en partie. Nouvelle section 10 — `brief` (l'enjeu du jeu), `aids` (les aides de jeu, sous leur bouton du bandeau) et l'index alphabétique, calculé depuis les aides et le matériel. Une marque unique pour ce qui ne vient pas du livret (`ext`, `extTip`, `extSource`). Sections 6, 7 et 9 reprises : volumétrie à 8-12 chapitres et 80-120 étapes, `skipped` limité aux cartes, aux modes optionnels et aux extensions. Les panneaux s'empilent, un jeu n'a qu'une partie enregistrée. |

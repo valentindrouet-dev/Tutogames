@@ -108,9 +108,10 @@ export function Settings({ prefs, onChange, onClose, theme }: Props) {
           ))}
         </div>
         <p className="sheet-lead">
-          Nemesis, Frosthaven et Oathsworn ont leur matériel en anglais. « Sur la boîte »
-          écrit les mots concernés comme votre matériel les imprime, accordés à la phrase ;
-          la bulle rappelle alors le français. Le bouton VO du bandeau fait la bascule.
+          Plusieurs jeux ont leur matériel — ou, pour <i>Greenwood</i>, les illustrations
+          de leur livret — en anglais. « Sur la boîte » écrit les mots concernés comme ils
+          y sont imprimés, accordés à la phrase ; la bulle rappelle alors le français.
+          Le bouton VO fait la bascule, dans le bandeau comme dans les panneaux.
         </p>
       </div>
 

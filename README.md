@@ -35,8 +35,10 @@ identifié par des images découpées dans le PDF des règles officielles.
 ### Les termes en anglais
 
 Trois boîtes de la table sont en anglais : *Nemesis*, *Frosthaven* et
-*Oathsworn*. Le drapeau
-🇬🇧 les signale sur l'accueil, à côté de la durée. Dans le tutoriel, les mots
+*Oathsworn*. Pour *Greenwood*, c'est l'inverse — le jeu est en français, mais
+les illustrations du tutoriel viennent du livret anglais, faute d'un PDF
+français exploitable. Le drapeau
+🇬🇧 signale les quatre sur l'accueil, à côté de la durée. Dans le tutoriel, les mots
 dont le matériel porte un autre nom sont **surlignés dans les consignes** : un
 survol à la souris, une tape sur l'iPad, et la bulle donne le terme imprimé.
 Le bouton **VO** du bandeau va plus loin : il **remplace le mot français par
@@ -78,9 +80,10 @@ Deux boutons du bandeau prennent le relais une fois la partie lancée :
   moments spéciaux, et le résumé des règles de la dernière page du livret.
   Ailleurs : les cinq Mechas d'*Expeditions*, les cinq régions de *Bitoku*
   valeur de dé par valeur de dé, les onze effets spéciaux d'*Oathsworn*, les
-  neuf variantes de *Frosthaven*. 26 fiches sur les sept jeux.
+  neuf variantes de *Frosthaven*, les quinze Menaces de *Greenwood*.
+  32 fiches sur les huit jeux.
 - **Index** — tous les mots du jeu par ordre alphabétique, avec un champ de
-  recherche. 669 entrées sur les sept jeux, de 69 pour *Rois de la Ruine* à 181
+  recherche. 790 entrées sur les huit jeux, de 69 pour *Rois de la Ruine* à 181
   pour *Nemesis*. Taper sur une ligne ouvre la fiche d'où elle vient ; les
   fiches s'empilent, et refermer la dernière rend la précédente intacte.
   Sur un jeu au matériel anglais, la recherche marche dans les deux langues :

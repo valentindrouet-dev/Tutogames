@@ -11,7 +11,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import type { Aid, Component, Crop, Mode, Tutorial, Variant } from '../engine/types'
-import { MODE_INFO, assetIdsOf, bookOf, playerLabel } from '../engine/types'
+import { MODE_INFO, assetIdsOf, bookOf, playerLabel, voPrintedOn } from '../engine/types'
 import { DEFAULT_PREFS, type Prefs } from '../engine/prefs'
 import { voSpansFor } from '../engine/vo'
 import {
@@ -372,8 +372,8 @@ export function Runner({
               aria-label={`Écrire les termes en ${tutorial.vo.language}`}
               title={
                 prefs.voMode === 'vo'
-                  ? `Termes écrits en ${tutorial.vo.language}, comme sur votre matériel`
-                  : `Écrire les termes en ${tutorial.vo.language}, comme sur votre matériel`
+                  ? `Termes écrits en ${tutorial.vo.language}, comme sur ${voPrintedOn(tutorial.vo)}`
+                  : `Écrire les termes en ${tutorial.vo.language}, comme sur ${voPrintedOn(tutorial.vo)}`
               }
             >
               <FlagEn aria-hidden />

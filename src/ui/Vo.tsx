@@ -273,13 +273,15 @@ export function VoList({ terms }: { terms: VoTerm[] }) {
  * est donc partout où il y a du texte de jeu à lire.
  */
 export function VoButton({
-  language, way, onWay, compact = false,
+  language, way, onWay, compact = false, printedOn = 'votre matériel',
 }: {
   language: string
   way: Way
   onWay: (way: Way) => void
   /** Dans un en-tête de panneau : pas de libellé, juste le drapeau. */
   compact?: boolean
+  /** Où le joueur lit ces mots-là. Voir `voPrintedOn`. */
+  printedOn?: string
 }) {
   const on = way === 'vo'
   return (
@@ -290,8 +292,8 @@ export function VoButton({
       aria-pressed={on}
       aria-label={`Écrire les termes en ${language}`}
       title={on
-        ? `Termes écrits en ${language}, comme sur votre matériel`
-        : `Écrire les termes en ${language}, comme sur votre matériel`}
+        ? `Termes écrits en ${language}, comme sur ${printedOn}`
+        : `Écrire les termes en ${language}, comme sur ${printedOn}`}
     >
       <FlagEn aria-hidden />
       {!compact && 'VO'}
