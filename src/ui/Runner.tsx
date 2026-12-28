@@ -58,6 +58,7 @@ const DONE_TITLE: Record<Mode, string> = {
   setup: 'Le jeu est installé',
   reprise: 'La partie est remontée',
   recap: 'Règles rafraîchies',
+  partie: 'Partie terminée',
 }
 
 const DONE_LEAD: Record<Mode, string> = {
@@ -69,6 +70,8 @@ const DONE_LEAD: Record<Mode, string> = {
     'La table est dans l’état où vous l’aviez laissée. Relisez vos objectifs en cours, et reprenez où vous en étiez.',
   recap:
     'Vous avez tout revu, dans l’ordre. Installez le jeu et lancez-vous : le livret n’est là que pour les cas particuliers.',
+  partie:
+    'Vous êtes allé au bout. La prochaine, vous la mènerez sans l’écran — et s’il vous manque un point de règle, les aides de jeu sont à un bouton d’ici.',
 }
 
 interface Props {

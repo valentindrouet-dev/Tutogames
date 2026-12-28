@@ -69,7 +69,7 @@ export const greenwood: Tutorial = {
     credit: 'Règles officielles anglaises V2 — Feuerland Spiele',
   },
 
-  cover: { page: 1, x: 0.095, y: 0.049, w: 0.815, h: 0.192 },
+  cover: { page: 1, x: 0.095, y: 0.045, w: 0.815, h: 0.188 },
 
   /**
    * Glossaire à l'envers : le jeu est en français, les illustrations de ce
@@ -1424,7 +1424,7 @@ export const greenwood: Tutorial = {
       id: 'setup-plateau',
       title: 'Mise en place : le plateau',
       kind: 'setup',
-      modes: ['tuto', 'setup'],
+      modes: ['tuto', 'setup', 'partie'],
       goal: 'Monter la forêt, les menaces et les créatures captives.',
       steps: [
         {
@@ -1508,7 +1508,7 @@ export const greenwood: Tutorial = {
       id: 'setup-perso',
       title: 'Mise en place : votre plateau',
       kind: 'setup',
-      modes: ['tuto', 'setup'],
+      modes: ['tuto', 'setup', 'partie'],
       goal: 'Monter son plateau de base, son sous-marin et ses marqueurs.',
       steps: [
         {
@@ -2326,6 +2326,819 @@ export const greenwood: Tutorial = {
           ],
           tip: 'Le bouton VO montre le mot anglais des illustrations : utile quand une image ne colle pas à ce que vous lisez.',
           ref: 'Glossary & Index — p.32',
+        },
+      ],
+    },
+
+    /* ---------------------------------------------------------------------
+     * La partie guidée.
+     *
+     * Les autres modes enseignent ; celui-ci mène. On ne réexplique pas une
+     * règle, on dit ce qu'il faut faire maintenant, et on va jusqu'au
+     * décompte. Les trois manches sont écrites en entier parce que le
+     * moteur est linéaire : il ne sait pas boucler, donc la Nuit est une
+     * suite de tours numérotés qu'on saute dès qu'on a passé.
+     * ------------------------------------------------------------------- */
+
+    {
+      id: 'pa-depart',
+      title: 'Partie guidée',
+      kind: 'brief',
+      modes: ['partie'],
+      goal: 'Savoir ce que ce mode fait à votre place, et ce qu’il attend de vous.',
+      steps: [
+        {
+          id: 'pa0',
+          kind: 'info',
+          title: 'L’écran mène, vous jouez',
+          body: [
+            'Ce mode ne vous apprend pas les règles : il déroule une partie entière, de la boîte fermée au décompte final.',
+            'À chaque écran, une chose à faire. Vous la faites sur la table, vous validez, l’écran passe à la suite.',
+            'Si un point de règle vous échappe en route, le bouton Aides de jeu est là, et l’Index cherche n’importe quel mot.',
+          ],
+          tip: 'Première partie de votre vie ? Faites plutôt « 1re Partie » d’abord : ce mode-ci suppose que vous savez de quoi on parle.',
+        },
+        {
+          id: 'pa0b',
+          kind: 'info',
+          title: 'La Nuit se saute dès que vous avez passé',
+          body: [
+            'Les trois Nuits sont écrites en tours numérotés — cinq à la première manche, six à la deuxième, sept à la troisième.',
+            'Vous n’en userez pas forcément autant. Dès que vous avez passé, avancez sans rien faire jusqu’à l’Aube.',
+          ],
+          warn: 'C’est la seule chose que l’écran ne peut pas deviner à votre place : il ne sait pas combien de jetons il vous reste.',
+        },
+        {
+          id: 'pa0c-solo',
+          kind: 'info',
+          title: 'En solo, un plateau en face de vous',
+          only: [1],
+          body: [
+            'Vous montez une partie à deux. Le second plateau appartient à un adversaire imaginaire qui ne joue jamais.',
+            'Il sert à une seule chose : vos espions y trouvent des compagnons à copier.',
+            'L’écran vous dira quand l’alimenter et quand le vider. N’y touchez pas autrement.',
+          ],
+          components: ['plateaux-base'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa0d',
+          kind: 'check',
+          title: 'Installez la partie',
+          body: [
+            'Les écrans qui suivent montent le plateau, puis le vôtre.',
+            'Ce sont les mêmes que le mode « Mise en Place » : si tout est déjà sur la table, avancez.',
+          ],
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m1-crep',
+      title: 'Manche 1 · Crépuscule',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Poser son jeton de Crépuscule et appliquer les trois effets.',
+      steps: [
+        {
+          id: 'pa11',
+          kind: 'action',
+          title: 'Posez votre jeton de Crépuscule',
+          body: [
+            'Première manche : vous le posez où vous voulez, sur l’un des quatre effets.',
+            'L’effet qu’il couvre est celui que vous n’appliquerez PAS cette manche.',
+          ],
+          tip: 'Beaucoup couvrent « Protéger d’une Menace » à la première manche : il n’y a qu’une Menace en jeu, et elle est encore supportable.',
+          components: ['crepuscule'],
+          ref: 'Phase 1 : Dusk — p.8',
+        },
+        {
+          id: 'pa12',
+          kind: 'action',
+          title: 'Appliquez les trois effets restants',
+          body: [
+            'Jouer 1 compagnon : une carte de votre main sur un emplacement libre.',
+            'Générer 1 Aurore : défaussez 1 carte, montez le marqueur d’un cran.',
+            'Protéger d’une Menace : 1 jeton de Protection sur une Menace, et vous prenez son bonus tout de suite.',
+            'Renforcer : avancez votre marqueur de Force d’une case, et prenez les bonus traversés.',
+          ],
+          warn: 'Dans l’ordre que vous voulez, et vous pouvez renoncer à un effet. Celui que couvre votre jeton, lui, est perdu d’office.',
+          components: ['cartes', 'marqueurs', 'protection'],
+          ref: 'Phase 1 : Dusk — p.8',
+        },
+        {
+          id: 'pa13',
+          kind: 'check',
+          title: 'Avant de passer au Départ',
+          body: [
+            'Votre marqueur d’Aurore est-il à jour ?',
+            'Si vous avez joué un compagnon, il est bien face visible sur un emplacement, sans jeton dessus.',
+            'Si vous avez renforcé, avez-vous pris TOUS les bonus des cases traversées, pas seulement celui d’arrivée ?',
+          ],
+          ref: 'Your Basic board — p.6',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m1-dep',
+      title: 'Manche 1 · Départ',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Dépenser ses Aurores, ou les garder pour la nuit suivante.',
+      steps: [
+        {
+          id: 'pa14',
+          kind: 'action',
+          title: 'Combien avez-vous d’Aurores ?',
+          body: [
+            'Lisez votre piste d’Aurore et réglez le compteur ci-dessous : c’est votre budget pour cette phase.',
+            'Aucune Aurore ? Vous ne faites rien du Départ. Avancez.',
+          ],
+          widget: {
+            kind: 'counter',
+            title: 'Vos Aurores',
+            min: 0,
+            max: 5,
+            start: 0,
+            unit: 'Aurores',
+          },
+          warn: 'Rien ne vous oblige à les dépenser. Une Aurore gardée reste là pour la manche suivante.',
+          components: ['marqueurs'],
+          ref: 'Phase 2 : Departure — p.9',
+        },
+        {
+          id: 'pa15',
+          kind: 'action',
+          title: 'Dépensez-les, une par une',
+          body: [
+            'Retirer 1 jeton de Marche d’un de vos compagnons — autant de fois que vous voulez.',
+            'Appel à l’aide : 1 carte piochée et 1 point — autant de fois que vous voulez.',
+            'Ouvrir l’œil : 1 carte défaussée et 1 Errance — autant de fois que vous voulez.',
+            'Le sort d’un de vos compagnons sans jeton de Marche — une seule fois chacun.',
+          ],
+          warn: 'À la première manche vous n’avez aucun jeton de Marche à retirer : il ne reste que les sorts.',
+          tip: 'Les deux sorts standards sont imprimés sur le plateau de jeu, sous les sorts anciens. Ils sont toujours disponibles.',
+          components: ['plateau', 'cartes'],
+          ref: 'Phase 2 : Departure — p.9',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m1-nuit',
+      title: 'Manche 1 · La Nuit',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Jouer vos tours jusqu’à ce que vous passiez.',
+      steps: [
+        {
+          id: 'pa16-solo',
+          kind: 'action',
+          title: 'Alimentez le plateau d’en face',
+          only: [1],
+          body: [
+            'Première manche : révélez 1 carte du paquet sur le plateau de l’adversaire imaginaire.',
+            'Posez 1 jeton d’Énergie dessus, pris dans sa réserve de trois.',
+          ],
+          warn: 'C’est votre seule cible d’espion de la manche. Son esprit primordial en est une deuxième, par sa case espion.',
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa17',
+          kind: 'action',
+          title: 'Tour 1 — posez un jeton, ou passez',
+          body: [
+            'Un jeton d’Énergie sur un de vos compagnons libres, puis sa capacité.',
+            'Un espion sur un compagnon adverse déjà utilisé, puis sa capacité.',
+            'Un jeton de Marche sur un compagnon libre, puis déplacement et action de forêt.',
+            'Ou vous passez, et votre nuit s’arrête là.',
+          ],
+          widget: {
+            kind: 'choice',
+            title: 'Qu’est-ce que vous posez ?',
+            options: [
+              { label: 'Jeton d’Énergie', outcome: 'La capacité d’un de vos compagnons. Le plus direct, et vous n’en avez que deux.', tint: '#6fae57' },
+              { label: 'Espion', outcome: 'La capacité d’un compagnon d’en face. Gratuit pour vous, et vous n’en avez qu’un.', tint: '#3d7fb5' },
+              { label: 'Jeton de Marche', outcome: 'Le compagnon part pour la nuit, et vous allez chercher quelque chose en forêt.', tint: '#d9a441' },
+              { label: 'Je passe', outcome: 'Votre nuit est finie. Avancez jusqu’à l’Aube sans rien faire des tours suivants.', tint: '#9db8a6' },
+            ],
+          },
+          warn: 'Jamais de jeton de Marche sur votre esprit primordial. Il n’accepte que l’Énergie, ou un espion adverse.',
+          components: ['energie', 'espions', 'marche'],
+          ref: 'Phase 3 : Night — pp.10-14',
+        },
+        {
+          id: 'pa18',
+          kind: 'action',
+          title: 'Tour 2 — posez un jeton, ou passez',
+          body: [
+            'Même choix : Énergie, espion, Marche, ou passer.',
+            'Regardez les créatures captives du plateau avant de décider : ce sont elles qui disent quel Savoir vous manque.',
+          ],
+          tip: 'Votre portée est encore au minimum. La case d’Étude la plus proche vaut souvent mieux qu’un sauvetage hors d’atteinte.',
+          components: ['captives', 'savoir'],
+          ref: 'Phase 3 : Night — pp.10-14',
+        },
+        {
+          id: 'pa19',
+          kind: 'action',
+          title: 'Tour 3 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Pensez à la Menace révélée : si son déclencheur est l’un de vos gestes, le coût se paie avant l’action.',
+            'Coût impayable ? L’action est impossible, pas seulement coûteuse.',
+          ],
+          components: ['menaces', 'indicateurs'],
+          ref: 'Threats — p.16',
+        },
+        {
+          id: 'pa20',
+          kind: 'action',
+          title: 'Tour 4 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Si vous avez sauvé une créature, elle est déjà dans votre sous-marin et vous en avez pris les bonus.',
+            'Sinon, la tuile de la créature captive se pose au sommet du sous-marin, et une nouvelle captive remplace celle que vous avez libérée.',
+          ],
+          components: ['sous-marins', 'sauvees'],
+          ref: 'Rescue Action — pp.12-13',
+        },
+        {
+          id: 'pa21',
+          kind: 'action',
+          title: 'Tour 5 — posez un jeton, ou passez',
+          body: [
+            'Dernier tour prévu pour cette manche. Si vous avez encore des jetons après celui-ci, continuez quand même : l’écran compte, pas la règle.',
+            'Vous DEVEZ passer quand tous vos compagnons portent un jeton et qu’il ne vous reste aucun espion.',
+          ],
+          ref: 'Pass — p.14',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m1-aube',
+      title: 'Manche 1 · Aube et Retour',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Marquer ses jetons inutilisés, puis remonter la table pour la manche 2.',
+      steps: [
+        {
+          id: 'pa22-solo',
+          kind: 'action',
+          title: 'Videz le plateau d’en face',
+          only: [1],
+          body: [
+            'Défaussez la carte révélée sur le plateau de l’adversaire imaginaire, et reprenez le jeton d’Énergie posé dessus.',
+          ],
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa23',
+          kind: 'action',
+          title: 'Aube : comptez ce qui n’a pas servi',
+          body: [
+            '1 point par jeton d’Énergie resté sur votre plateau.',
+            '1 point par espion resté sur votre plateau.',
+            'Avancez votre marqueur de points d’autant.',
+          ],
+          components: ['energie', 'espions', 'marqueurs'],
+          ref: 'Phase 4 : Dawn — p.15',
+        },
+        {
+          id: 'pa24',
+          kind: 'action',
+          title: 'Retour : reprenez vos jetons',
+          body: [
+            'Récupérez tous vos jetons d’Énergie, sur vos compagnons comme sur la case « utilisé » du plateau de jeu.',
+            'Récupérez vos espions, chez l’adversaire comme sur la case « utilisé ».',
+            'Remettez tout sur les emplacements de votre plateau.',
+          ],
+          warn: 'Les jetons de Marche, eux, RESTENT. Ces compagnons-là sont encore partis : seule une Aurore au Départ les ramène.',
+          components: ['energie', 'espions', 'marche'],
+          ref: 'Return — p.15',
+        },
+        {
+          id: 'pa25',
+          kind: 'action',
+          title: 'Retour : deux nouvelles Menaces',
+          body: [
+            'Révélez les 2 cartes Menace de la manche II. Leurs effets sont actifs à partir de maintenant.',
+            'Prenez un indicateur de Menace pour chaque déclencheur contre lequel vous n’êtes pas protégé.',
+          ],
+          components: ['menaces', 'indicateurs'],
+          ref: 'Return — p.15',
+        },
+        {
+          id: 'pa26',
+          kind: 'action',
+          title: 'Retour : refaites votre main à 5 cartes',
+          body: [
+            'Défaussez de votre main ce que vous voulez.',
+            'Puis piochez, ou défaussez encore, jusqu’à avoir exactement 5 cartes.',
+          ],
+          tip: 'C’est le moment de jeter les cartes dont le Savoir ne vous sert à rien : à la défausse, elles ne valent que leur icône.',
+          components: ['cartes'],
+          ref: 'Return — p.15',
+        },
+        {
+          id: 'pa27-solo',
+          kind: 'check',
+          title: 'La table est prête pour la manche 2',
+          only: [1],
+          body: [
+            'Vos jetons d’Énergie et votre espion sont revenus sur votre plateau.',
+            'Trois Menaces sont face visible, les indicateurs sont à jour.',
+            'Vous avez 5 cartes en main, et le plateau d’en face est vide.',
+          ],
+        },
+        {
+          id: 'pa27',
+          kind: 'check',
+          title: 'La table est prête pour la manche 2',
+          only: [2, 3, 4],
+          body: [
+            'Chacun a repris ses jetons d’Énergie et ses espions.',
+            'Trois Menaces sont face visible, les indicateurs sont à jour.',
+            'Chacun a 5 cartes en main, et le jeton Premier joueur est passé à gauche.',
+          ],
+          components: ['premier-joueur'],
+          ref: 'Return — p.15',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m2-crep',
+      title: 'Manche 2 · Crépuscule',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Déplacer son jeton de Crépuscule, puis appliquer les trois effets.',
+      steps: [
+        {
+          id: 'pa28',
+          kind: 'action',
+          title: 'Déplacez votre jeton de Crépuscule',
+          body: [
+            'Il DOIT changer d’effet : vous ne pouvez pas le laisser où il était la manche dernière.',
+            'L’effet qu’il couvre maintenant est celui que vous sautez cette manche.',
+          ],
+          warn: 'C’est la seule contrainte du Crépuscule, et c’est celle qu’on oublie le plus.',
+          components: ['crepuscule'],
+          ref: 'Phase 1 : Dusk — p.8',
+        },
+        {
+          id: 'pa29',
+          kind: 'action',
+          title: 'Appliquez les trois effets restants',
+          body: [
+            'Jouer 1 compagnon. Générer 1 Aurore contre 1 carte. Protéger d’une Menace. Renforcer votre groupe.',
+            'Trois Menaces sont en jeu maintenant : un jeton de Protection vaut plus cher qu’à la manche 1.',
+          ],
+          tip: 'Si une Menace vous bloque un geste que vous comptez répéter, protégez-vous-en : le bonus de Protection s’ajoute au confort.',
+          components: ['cartes', 'marqueurs', 'protection'],
+          ref: 'Phase 1 : Dusk — p.8',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m2-dep',
+      title: 'Manche 2 · Départ',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Libérer les compagnons partis en Marche, ou lancer des sorts.',
+      steps: [
+        {
+          id: 'pa30',
+          kind: 'action',
+          title: 'Combien avez-vous d’Aurores ?',
+          body: [
+            'Réglez le compteur sur votre piste d’Aurore.',
+            'Cette fois vous avez des jetons de Marche sur la table : chaque Aurore peut en retirer un.',
+          ],
+          widget: {
+            kind: 'counter',
+            title: 'Vos Aurores',
+            min: 0,
+            max: 5,
+            start: 0,
+            unit: 'Aurores',
+          },
+          warn: 'Plafond à 5 Aurores. Au-delà, ce que vous gagnez est perdu : dépensez avant de déborder.',
+          components: ['marqueurs'],
+          ref: 'Phase 2 : Departure — p.9',
+        },
+        {
+          id: 'pa31',
+          kind: 'action',
+          title: 'Dépensez-les',
+          body: [
+            'Retirer 1 jeton de Marche : ce compagnon redevient utilisable cette nuit.',
+            'Appel à l’aide : 1 carte et 1 point. Ouvrir l’œil : 1 carte défaussée et 1 Errance.',
+            'Le sort d’un compagnon sans jeton de Marche, une fois chacun.',
+          ],
+          tip: 'Un compagnon libéré, c’est un jeton d’Énergie de plus à placer ce soir. C’est souvent le meilleur emploi d’une Aurore.',
+          components: ['marche', 'cartes'],
+          ref: 'Phase 2 : Departure — p.9',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m2-nuit',
+      title: 'Manche 2 · La Nuit',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Jouer vos tours jusqu’à ce que vous passiez.',
+      steps: [
+        {
+          id: 'pa32-solo',
+          kind: 'action',
+          title: 'Alimentez le plateau d’en face',
+          only: [1],
+          body: [
+            'Deuxième manche : révélez 2 cartes sur le plateau de l’adversaire imaginaire.',
+            'Posez 1 jeton d’Énergie sur chacune.',
+          ],
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa33',
+          kind: 'action',
+          title: 'Tour 1 — posez un jeton, ou passez',
+          body: [
+            'Énergie, espion, jeton de Marche, ou passer.',
+            'Vous avez plus de compagnons qu’à la manche 1 : regardez ce que chacun fait avant de choisir.',
+          ],
+          tip: 'Une capacité se lit par sections, séparées par des traits. Chaque section est un effet distinct, dans l’ordre.',
+          components: ['energie', 'espions', 'marche'],
+          ref: 'Phase 3 : Night — pp.10-14',
+        },
+        {
+          id: 'pa34',
+          kind: 'action',
+          title: 'Tour 2 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Vérifiez vos réserves de Savoir : une réserve ne tient qu’un jeton, et un Savoir gagné sans place est perdu.',
+            'Débloquer une réserve se fait en montant sur la piste de Force.',
+          ],
+          components: ['savoir'],
+          ref: 'Your Basic board — p.6',
+        },
+        {
+          id: 'pa35',
+          kind: 'action',
+          title: 'Tour 3 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Les tours de la forêt portent maintenant leurs jetons de manche II : leur effet a changé.',
+            'Une action de Tour donne toujours 1 Errance de base, plus l’effet du jeton.',
+          ],
+          components: ['tours'],
+          ref: 'Tower Action — p.14',
+        },
+        {
+          id: 'pa36',
+          kind: 'action',
+          title: 'Tour 4 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Pensez au sous-marin : une tuile doit toucher une tuile déjà posée par au moins un côté.',
+            'Une zone entièrement couverte donne son bonus immédiat tout de suite.',
+          ],
+          components: ['sous-marins'],
+          ref: 'Submarine — p.13',
+        },
+        {
+          id: 'pa37',
+          kind: 'action',
+          title: 'Tour 5 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Il vous reste peut-être un espion : les compagnons déjà utilisés des autres sont tous copiables.',
+          ],
+          components: ['espions'],
+          ref: 'Use the ability of someone else’s Companion — p.11',
+        },
+        {
+          id: 'pa38',
+          kind: 'action',
+          title: 'Tour 6 — posez un jeton, ou passez',
+          body: [
+            'Dernier tour prévu. S’il vous reste des jetons, continuez : la règle ne compte pas les écrans.',
+            'Un jeton gardé vaut 1 point à l’Aube — ce n’est pas toujours un mauvais calcul.',
+          ],
+          ref: 'Pass — p.14',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m2-aube',
+      title: 'Manche 2 · Aube et Retour',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Compter, puis remonter la table pour la dernière manche.',
+      steps: [
+        {
+          id: 'pa39-solo',
+          kind: 'action',
+          title: 'Videz le plateau d’en face',
+          only: [1],
+          body: [
+            'Défaussez les 2 cartes révélées, reprenez les jetons d’Énergie posés dessus.',
+          ],
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa40',
+          kind: 'action',
+          title: 'Aube : comptez ce qui n’a pas servi',
+          body: [
+            '1 point par jeton d’Énergie inutilisé, 1 point par espion inutilisé. Avancez votre marqueur.',
+          ],
+          components: ['energie', 'espions', 'marqueurs'],
+          ref: 'Phase 4 : Dawn — p.15',
+        },
+        {
+          id: 'pa41',
+          kind: 'action',
+          title: 'Retour : jetons, puis les tours',
+          body: [
+            'Reprenez vos jetons d’Énergie et vos espions, partout où ils sont.',
+            'Puis, parce que la manche 3 arrive : retirez du plateau tous les jetons de Tour I/II.',
+            'Prenez les 4 jetons III posés sur les cartes Menace et répartissez-les au hasard sur les emplacements de tour libérés.',
+          ],
+          warn: 'Les jetons de Marche restent en place. Et les jetons de Tour I/II retirés retournent dans la boîte.',
+          components: ['energie', 'espions', 'tours'],
+          ref: 'Return — p.15',
+        },
+        {
+          id: 'pa42',
+          kind: 'action',
+          title: 'Retour : Menaces et main',
+          body: [
+            'Révélez les 2 dernières cartes Menace : il y en a 5 en jeu pour la dernière manche.',
+            'Prenez un indicateur pour chaque nouveau déclencheur contre lequel vous n’êtes pas protégé.',
+            'Refaites votre main à 5 cartes.',
+          ],
+          components: ['menaces', 'indicateurs', 'cartes'],
+          ref: 'Return — p.15',
+        },
+        {
+          id: 'pa43',
+          kind: 'check',
+          title: 'La table est prête pour la dernière manche',
+          body: [
+            'Cinq Menaces face visible, et vos indicateurs à jour.',
+            'Quatre jetons de Tour III sur le plateau, les I/II rangés.',
+            'Vos jetons repris, votre main à 5 cartes.',
+          ],
+          tip: 'Regardez le plateau une bonne minute : c’est la dernière nuit, et ce que vous ne sauvez pas maintenant, vous ne le sauverez pas.',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m3-crep',
+      title: 'Manche 3 · Crépuscule',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Le dernier Crépuscule : il n’y aura pas de manche suivante.',
+      steps: [
+        {
+          id: 'pa44',
+          kind: 'action',
+          title: 'Déplacez votre jeton, une dernière fois',
+          body: [
+            'Toujours sur un autre effet que la manche dernière.',
+            'Dernière manche : une Aurore que vous ne dépenserez pas ne vaudra rien. Un compagnon joué maintenant n’aura qu’une nuit pour servir.',
+          ],
+          tip: 'Renforcer son groupe reste payant jusqu’au bout : les bonus de la piste de Force se prennent au passage.',
+          components: ['crepuscule', 'marqueurs'],
+          ref: 'Phase 1 : Dusk — p.8',
+        },
+        {
+          id: 'pa45',
+          kind: 'action',
+          title: 'Appliquez les trois effets restants',
+          body: [
+            'Les quatre mêmes effets, moins celui que couvre votre jeton.',
+            'Cinq Menaces sont actives : vérifiez vos indicateurs avant de décider quoi que ce soit.',
+          ],
+          components: ['indicateurs', 'protection'],
+          ref: 'Phase 1 : Dusk — p.8',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m3-dep',
+      title: 'Manche 3 · Départ',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Vider son budget d’Aurores : elles ne valent plus rien après.',
+      steps: [
+        {
+          id: 'pa46',
+          kind: 'action',
+          title: 'Dépensez tout',
+          body: [
+            'Réglez le compteur, puis videz-le : une Aurore gardée à la fin de la partie ne rapporte aucun point.',
+            'Libérez vos compagnons en Marche, lancez vos sorts, prenez les cartes et les Errances.',
+          ],
+          widget: {
+            kind: 'counter',
+            title: 'Vos Aurores',
+            min: 0,
+            max: 5,
+            start: 0,
+            unit: 'Aurores',
+          },
+          warn: 'C’est le dernier Départ de la partie. Tout ce qui reste sur la piste est perdu.',
+          components: ['marqueurs', 'marche'],
+          ref: 'Phase 2 : Departure — p.9',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-m3-nuit',
+      title: 'Manche 3 · La dernière Nuit',
+      kind: 'play',
+      modes: ['partie'],
+      goal: 'Sauver ce qui peut encore l’être.',
+      steps: [
+        {
+          id: 'pa47-solo',
+          kind: 'action',
+          title: 'Alimentez le plateau d’en face',
+          only: [1],
+          body: [
+            'Troisième manche : révélez 3 cartes sur le plateau de l’adversaire imaginaire, 1 jeton d’Énergie sur chacune.',
+            'C’est le plus grand choix d’espionnage de la partie, et le dernier.',
+          ],
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa48',
+          kind: 'action',
+          title: 'Tour 1 — posez un jeton, ou passez',
+          body: [
+            'Énergie, espion, jeton de Marche, ou passer.',
+            'Comptez d’abord : combien de sauvetages pouvez-vous encore faire avec le Savoir que vous avez ?',
+          ],
+          tip: 'Un jeton d’Énergie gardé vaut 1 point. Un sauvetage en vaut davantage, et remplit le sous-marin. Le calcul penche presque toujours du côté du sauvetage.',
+          components: ['savoir', 'captives'],
+          ref: 'Phase 3 : Night — pp.10-14',
+        },
+        {
+          id: 'pa49',
+          kind: 'action',
+          title: 'Tour 2 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Les tours portent leurs jetons III : les effets les plus forts de la partie.',
+          ],
+          components: ['tours'],
+          ref: 'Tower Action — p.14',
+        },
+        {
+          id: 'pa50',
+          kind: 'action',
+          title: 'Tour 3 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Le bonus d’achèvement du sous-marin se gagne à la toute fin : regardez s’il est encore atteignable.',
+            'Colonne complète pour le sous-marin 0 et 3, diagonale pour le 1, zone marquée pour le 2.',
+          ],
+          components: ['sous-marins'],
+          ref: 'Submarine — p.13',
+        },
+        {
+          id: 'pa51',
+          kind: 'action',
+          title: 'Tour 4 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Un lutin de Lumen bouche un trou d’une case et échange un Savoir gratuitement.',
+            'Cet échange ne compte pas comme « gagner du Savoir » : aucune Menace ne s’y déclenche.',
+          ],
+          components: ['lutins'],
+          ref: 'Lumen Sprite Action — p.14',
+        },
+        {
+          id: 'pa52',
+          kind: 'action',
+          title: 'Tour 5 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Si vous gardez des jetons, ils vaudront 1 point chacun dans un instant.',
+          ],
+          ref: 'Phase 3 : Night — pp.10-14',
+        },
+        {
+          id: 'pa53',
+          kind: 'action',
+          title: 'Tour 6 — posez un jeton, ou passez',
+          body: [
+            'Même choix. Vérifiez une dernière fois les créatures captives à votre portée.',
+          ],
+          components: ['captives'],
+          ref: 'Rescue Action — p.12',
+        },
+        {
+          id: 'pa54',
+          kind: 'action',
+          title: 'Tour 7 — posez un jeton, ou passez',
+          body: [
+            'Dernier tour prévu de la partie. S’il vous reste de quoi jouer, jouez.',
+            'Quand vous n’avez plus rien à poser, vous DEVEZ passer.',
+          ],
+          ref: 'Pass — p.14',
+        },
+      ],
+    },
+
+    {
+      id: 'pa-fin',
+      title: 'Le décompte',
+      kind: 'debrief',
+      modes: ['partie'],
+      goal: 'Compter les derniers points et désigner le vainqueur.',
+      steps: [
+        {
+          id: 'pa55-solo',
+          kind: 'action',
+          title: 'Videz le plateau d’en face',
+          only: [1],
+          body: [
+            'Défaussez les 3 cartes révélées et reprenez les jetons d’Énergie.',
+            'Ce plateau a fini son office.',
+          ],
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa56',
+          kind: 'action',
+          title: 'Dernière Aube',
+          body: [
+            '1 point par jeton d’Énergie inutilisé, 1 point par espion inutilisé.',
+            'Avancez votre marqueur une dernière fois.',
+          ],
+          warn: 'Il n’y a pas de Retour après celle-ci. La partie s’arrête ici.',
+          components: ['energie', 'espions', 'marqueurs'],
+          ref: 'Game End — p.17',
+        },
+        {
+          id: 'pa57',
+          kind: 'action',
+          title: 'Le bonus d’achèvement du sous-marin',
+          body: [
+            'Regardez votre sous-marin : si sa condition est remplie, prenez le bonus imprimé.',
+            'Sous-marin 0 et 3 : une colonne entièrement couverte. Sous-marin 1 : une diagonale. Sous-marin 2 : la zone marquée.',
+          ],
+          components: ['sous-marins'],
+          ref: 'Submarine — p.13',
+        },
+        {
+          id: 'pa58-solo',
+          kind: 'check',
+          title: 'Votre score',
+          only: [1],
+          body: [
+            'Jusqu’à 45 : les Druides ne sont pas particulièrement contrariés.',
+            '46 à 65 : ils s’interrogent sur la disparition de quelques créatures.',
+            '66 à 85 : on prend note de vos actes dans votre pays.',
+            '86 à 104 : beaucoup vous imitent, avec enthousiasme.',
+            '105 et plus : vous pouvez vous enorgueillir de la « Libération de Greenwood ».',
+          ],
+          tip: 'Pour viser plus haut : montez la piste de Force tôt, débloquez vos réserves de Savoir, et ne laissez jamais une Aurore se perdre au plafond.',
+          ref: 'Solo Rules — p.17',
+        },
+        {
+          id: 'pa58',
+          kind: 'check',
+          title: 'Qui gagne',
+          only: [2, 3, 4],
+          body: [
+            'Le plus de points l’emporte.',
+            'Égalité : le plus de créatures sauvées, les lutins de Lumen exclus.',
+            'Toujours égalité : le plus de tuiles de créatures captives au sommet du sous-marin. Sinon, victoire partagée.',
+          ],
+          components: ['sauvees', 'captives'],
+          ref: 'Game End — p.17',
+        },
+        {
+          id: 'pa59',
+          kind: 'info',
+          title: 'La prochaine fois',
+          body: [
+            'Vous venez de jouer une partie entière du jeu de base. La suite, ce sont les clans : sept particularités, sept sorts anciens, et dix-huit compagnons chacun.',
+            'Les sept sont décrits dans les aides de jeu, du plus simple au plus corsé. Les Élémentaires de la Nature sont faits pour une première fois.',
+          ],
+          tip: 'Changez aussi de sous-marin : le 0 est le plus facile, les autres demandent de poser vos tuiles autrement.',
+          components: ['clans-mat', 'sous-marins'],
+          ref: 'Playing with Clans — pp.18-26',
         },
       ],
     },

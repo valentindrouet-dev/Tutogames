@@ -31,6 +31,9 @@ identifié par des images découpées dans le PDF des règles officielles.
   contrôle de la table laissée montée.
 - **Règles** — vous y avez joué, mais il y a longtemps. Les points de règles
   dans l'ordre, résumés.
+- **Partie** — l'écran mène une partie entière, du premier geste au décompte.
+  Pas de leçon : à chaque écran, une chose à faire. Seuls les jeux dont les
+  manches sont assez cadrées en ont un ; pour l'instant, *Greenwood*.
 
 ### Les termes en anglais
 

@@ -17,6 +17,31 @@ comme complète.
 
 ---
 
+## v1.03 — 2026-12-28 — « Partie guidée »
+
+### Ajouté
+
+- **Un cinquième mode : la partie guidée.** Les quatre autres enseignent,
+  révisent ou remontent une table ; celui-ci mène une partie entière, du
+  premier geste au décompte final. Il ne réexplique aucune règle : à chaque
+  écran, une chose à faire, et on valide quand c'est fait. Le bouton
+  n'apparaît que sur les jeux qui en écrivent un.
+- ***Greenwood* en a un.** 67 étapes en solo, 60 à plusieurs : les trois
+  manches en entier — Crépuscule, Départ, Nuit tour par tour, Aube, Retour —
+  puis le décompte et le barème du solo. La mise en place est celle du mode
+  « Mise en Place », réutilisée telle quelle : on part de la boîte fermée.
+  Dix étapes sont propres au solo, dont l'alimentation et la vidange du
+  plateau de l'adversaire imaginaire à chaque Nuit.
+
+### À savoir
+
+Le moteur est linéaire : il ne sait ni boucler ni se brancher. Les Nuits sont
+donc écrites en tours numérotés — cinq, six puis sept — et l'écran dit au
+départ qu'on saute les tours restants dès qu'on a passé. C'est la seule chose
+qu'il ne peut pas deviner : il ne sait pas combien de jetons il vous reste.
+
+---
+
 ## v1.02 — 2026-12-28
 
 ### Corrigé

@@ -158,8 +158,20 @@ export const List = (p: P) => (
  * Pictogramme de chaque mode. Sur l'accueil, les trois boutons sont carrés :
  * l'icône porte le sens avant même qu'on lise le libellé.
  */
+/** Partie guidée : un pas après l'autre, jusqu'au bout du chemin. */
+export const Steps = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M3.5 19.5h4v-4h4v-4h4v-4h4" />
+    <circle cx="5.5" cy="19.5" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="9.5" cy="15.5" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="13.5" cy="11.5" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="19.5" cy="7.5" r="2.1" />
+  </svg>
+)
+
 export const MODE_ICON: Record<Mode, (p: P) => JSX.Element> = {
   tuto: Play,
+  partie: Steps,
   setup: Board,
   reprise: Reset,
   recap: List,

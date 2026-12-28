@@ -116,10 +116,10 @@ export type PlayerFilter = number[]
  * Un mode qu'aucun chapitre ne déclare n'apparaît pas sur l'accueil : un jeu
  * sans règles de sauvegarde n'a pas de bouton « Reprendre ».
  */
-export type Mode = 'tuto' | 'setup' | 'reprise' | 'recap'
+export type Mode = 'tuto' | 'setup' | 'reprise' | 'recap' | 'partie'
 
 // L'ordre d'affichage des boutons sur l'accueil.
-export const MODES: Mode[] = ['tuto', 'reprise', 'setup', 'recap']
+export const MODES: Mode[] = ['tuto', 'partie', 'reprise', 'setup', 'recap']
 
 export interface ModeInfo {
   id: Mode
@@ -138,6 +138,17 @@ export const MODE_INFO: Record<Mode, ModeInfo> = {
   reprise: { id: 'reprise', label: 'Reprendre', short: 'Reprendre' },
   setup: { id: 'setup', label: 'Mise en place', short: 'Mise en Place' },
   recap: { id: 'recap', label: 'Rappel des règles', short: 'Règles' },
+  /**
+   * La partie guidée : l'application mène une partie entière, du premier
+   * geste au décompte, au lieu d'enseigner les règles.
+   *
+   * C'est l'inverse du mode « Première partie ». Là, on explique une règle
+   * et on la fait essayer ; ici, on ne réexplique rien — on dit ce qu'il
+   * faut faire maintenant, tour après tour, jusqu'au bout. Un jeu ne la
+   * propose que si ses manches sont assez cadrées pour être déroulées à
+   * l'avance.
+   */
+  partie: { id: 'partie', label: 'Partie guidée', short: 'Partie' },
 }
 
 /**

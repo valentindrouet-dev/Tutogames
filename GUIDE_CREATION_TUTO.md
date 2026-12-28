@@ -548,6 +548,9 @@ matériel et d'annexes de contenu. C'est ce qui donne, sur les sept tutoriels :
 |---|---|---|---|
 | *Expeditions* | 16 | 49 | 4 |
 | *Greenwood* | 32 | 71 | 6 |
+
+*Greenwood* ajoute 67 étapes de partie guidée, qui ne comptent pas dans cette
+volumétrie : elles ne couvrent pas de pages de règles, elles les rejouent.
 | *Rois de la Ruine* | 44 | 85 | 2 |
 | *Bitoku* | 32 | 84 | 5 |
 | *Nemesis* | 28 | 91 | 6 |
@@ -570,7 +573,7 @@ servent. Ce qu'on ne fait jamais, c'est rogner sur les trois autres modes.
 Comptez ce que voit **un** joueur : `nominalSteps()` calcule le total à
 l'effectif conseillé, filtres `only` appliqués.
 
-### Étape 10 — Servir les trois modes
+### Étape 10 — Servir les autres modes
 
 Un chapitre déclare les modes où il apparaît. **Rien de déclaré = `['tuto']`
 seulement** : un contenu didactique n'a pas sa place dans un rappel, il faut le
@@ -625,6 +628,56 @@ le livret :
   Écrivez un contrôle de la table laissée montée : ce qui a pu bouger, ce qui
   est irrécupérable si on l'a rangé, et où reprendre. 5 à 7 étapes, et dites
   dès la première que le jeu n'a pas de sauvegarde officielle.
+
+### Étape 10 bis — La partie guidée, quand le jeu s'y prête
+
+Les quatre premiers modes enseignent, révisent ou remontent une table. Le
+cinquième, `partie`, fait autre chose : **il mène une partie entière**, du
+premier geste au décompte. On n'y réexplique aucune règle — on dit ce qu'il
+faut faire maintenant.
+
+N'en écrivez un que si les manches du jeu sont assez cadrées pour être
+déroulées à l'avance : un nombre de manches connu, des phases dans un ordre
+fixe. *Greenwood* s'y prête (trois manches, cinq temps chacune) ; un jeu dont
+la partie s'arrête sur une condition variable, non.
+
+Le moteur est **linéaire** : il ne sait pas boucler ni se brancher. Un tour de
+jeu qui se répète un nombre variable de fois s'écrit donc en étapes numérotées,
+assez nombreuses pour la pire des parties, avec une consigne explicite pour
+sauter le reste :
+
+```ts
+{ id: 'pa17', kind: 'action', title: 'Tour 1 — posez un jeton, ou passez', … }
+{ id: 'pa18', kind: 'action', title: 'Tour 2 — posez un jeton, ou passez', … }
+```
+
+Dites-le une fois, au début du mode, plutôt qu'à chaque tour :
+
+> Dès que vous avez passé, avancez sans rien faire jusqu'à l'Aube.
+
+C'est la limite honnête de ce mode : l'écran ne sait pas combien de jetons il
+vous reste. Ne prétendez pas le contraire.
+
+Deux conseils de rédaction :
+
+- **Réutilisez la mise en place** plutôt que de la réécrire : ajoutez `partie`
+  aux `modes` des chapitres de `setup`. Une partie guidée qui commence par
+  « installez le jeu, voyez l'autre mode » n'est pas une partie guidée.
+- **Variez les rappels.** Vingt étapes « posez un jeton » à l'identique ne
+  servent à rien. Chaque tour porte un rappel différent — les réserves de
+  Savoir à un tour, les Menaces au suivant, le sous-marin après — pour que
+  l'étape apprenne quelque chose même quand elle répète la même consigne.
+
+Les étapes de ce mode sont presque toutes des `action` ou des `check`. Si vous
+vous surprenez à écrire des `info`, vous êtes en train de refaire le tutoriel.
+
+| Mode | Ce qu'il fait |
+| --- | --- |
+| `tuto` | Enseigne le jeu à quelqu'un qui ne le connaît pas. |
+| `partie` | Mène une partie entière, sans rien enseigner. |
+| `reprise` | Remonte une table laissée en plan. |
+| `setup` | La mise en place seule, pour qui connaît déjà les règles. |
+| `recap` | Les points de règles dans l'ordre, résumés. |
 
 ### Étape 11 — Écrire le glossaire VO, si la boîte n'est pas en français
 
@@ -940,6 +993,9 @@ les deux modes de Pages). Pas de build manuel avant de pousser, mais un
       au `grep` (voir l'encadré sur les faux amis).
 - [ ] Si les découpes ne viennent pas de l'édition que joue le lecteur,
       `vo.printedOn` le dit et une étape du briefing le prévient.
+- [ ] Si le jeu a un mode `partie` : il se parcourt jusqu'au bout à chaque
+      effectif jouable, la mise en place y est incluse, et la consigne pour
+      sauter les tours inutilisés est donnée au début.
 - [ ] Accents et guillemets français vérifiés.
 - [ ] `contentVersion` incrémentée si le contenu a changé.
 - [ ] `npm run crops` relancé si un rectangle a changé, et les découpes
@@ -1170,6 +1226,7 @@ créditer la source ; il est affiché au joueur dans la fiche du jeu.
 | 2026-09-04 | v0.13 | Une seule typographie pour toute l'application : `titleFont`, `bodyFont`, `titleTransform`, `titleWeight` et `titleSpacing` sont retirés de `Theme`. Un jeu apporte ses couleurs et son rayon d'arrondi, plus sa police. |
 | 2026-09-05 | v0.16 | Les termes VO sont surlignés dans la consigne (`voSpansFor`, `VoText`, `VoScope`) et non plus listés dans une feuille : survol ou tape pour le terme original. Le bouton VO du bandeau devient une bascule, doublée d'un réglage. |
 | 2026-09-05 | v0.15 | Nouvelle étape « Écrire le glossaire VO » (`vo`, `voTermsIn`, bouton VO et drapeau sur l'accueil), pour les jeux dont le matériel n'est pas en français. Sixième tutoriel : *Tainted Grail : Rois de la Ruine*. |
+| 2026-12-28 | v1.03 | Cinquième mode, `partie` : l'application mène une partie entière au lieu d'enseigner. Écrit pour *Greenwood*. Le moteur étant linéaire, un tour qui se répète s'écrit en étapes numérotées qu'on saute — dites-le au début du mode. |
 | 2026-12-28 | v1.01 | Huitième tutoriel : *Greenwood*. Nouveau cas de figure — le jeu est en français, les découpes viennent du livret anglais : `vo.printedOn` dit où le lecteur lit les mots du glossaire, et un encadré met en garde contre les faux amis d'un seul mot. |
 | 2026-09-06 | v1.00 | La V2 déployée sur les sept jeux : un `brief` chacun, 26 aides de jeu, 669 entrées d'index. La volumétrie se cale sur le nombre de pages du livret (trois à quatre étapes par page) plutôt que sur un chiffre fixe, et le tableau des sept tutoriels sert d'étalon. Le nombre d'aides passe à « 2 à 6, selon le jeu ». |
 | 2026-09-06 | v0.24 | Le surlignage et la bascule VO marchent dans tous les panneaux, chacun portant sa bascule dans son en-tête. L'index se cherche dans les deux langues (`IndexRow.printed`, `voPrintedIn`) : encadré « Le glossaire VO doit couvrir les aides de jeu ». `npm run vo` compte les termes des aides à part. |
