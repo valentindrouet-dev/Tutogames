@@ -17,7 +17,7 @@
  *  - Tout le reste (même origine, GET) : cache d'abord, puis réseau mis en cache.
  */
 
-const SHELL = 'tutogames-shell-v1.01'
+const SHELL = 'tutogames-shell-v1.02'
 const MEDIA = 'tutogames-media-v1'
 const START = './'
 

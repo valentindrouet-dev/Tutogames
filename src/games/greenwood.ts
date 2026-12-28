@@ -1894,6 +1894,20 @@ export const greenwood: Tutorial = {
       goal: 'Jouer son tour : un jeton posé, une capacité déclenchée.',
       steps: [
         {
+          id: 'u0-solo',
+          kind: 'action',
+          title: 'En solo : alimentez le plateau d’en face',
+          only: [1],
+          body: [
+            'Avant de jouer, révélez sur le plateau de l’adversaire imaginaire autant de cartes que le numéro de la manche : 1 à la première, 2 à la deuxième, 3 à la troisième.',
+            'Posez 1 jeton d’Énergie sur chacune, comme s’il les avait déjà utilisées.',
+            'Ces cartes sont la seule cible de vos espions : sans elles, vos espions ne servent à rien.',
+          ],
+          warn: 'À faire au début de CHAQUE Nuit, pas seulement à la première. L’adversaire, lui, ne joue jamais.',
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
           id: 'u1',
           kind: 'info',
           title: 'Chacun son tour, un jeton à la fois',
@@ -1947,6 +1961,20 @@ export const greenwood: Tutorial = {
           tip: 'Un esprit primordial accepte jusqu’à 2 espions par manche : son jeton d’Énergie, et sa case espion.',
           components: ['espions'],
           ref: 'Use the ability of someone else’s Companion — p.11',
+        },
+        {
+          id: 'u4-solo',
+          kind: 'info',
+          title: 'En solo, vos espions visent le plateau d’en face',
+          only: [1],
+          body: [
+            'Les cartes révélées sur le plateau de l’adversaire imaginaire portent déjà un jeton d’Énergie : elles sont copiables tout de suite.',
+            'Son esprit primordial l’est aussi, par sa case espion.',
+            'C’est tout ce que ce plateau fait de la partie : il ne joue pas, il ne marque pas, il ne vous gêne pas.',
+          ],
+          tip: 'À la première manche il n’y a qu’une carte en face : gardez votre espion pour un tour où elle vaut la peine.',
+          components: ['espions', 'cartes'],
+          ref: 'Solo Rules — p.17',
         },
         {
           id: 'u5',
@@ -2134,6 +2162,18 @@ export const greenwood: Tutorial = {
       kind: 'play',
       goal: 'Marquer ses jetons inutilisés, puis préparer la manche suivante.',
       steps: [
+        {
+          id: 'a0-solo',
+          kind: 'action',
+          title: 'En solo : videz le plateau d’en face',
+          only: [1],
+          body: [
+            'À la fin de chaque Nuit, défaussez toutes les cartes du plateau de l’adversaire imaginaire, et reprenez les jetons d’Énergie posés dessus.',
+            'Il repart vide : vous le réalimenterez au début de la Nuit suivante, avec une carte de plus.',
+          ],
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
         {
           id: 'a1',
           kind: 'action',
@@ -2340,6 +2380,18 @@ export const greenwood: Tutorial = {
           components: ['figurines', 'marqueurs', 'captives', 'protection', 'indicateurs'],
         },
         {
+          id: 'rp4-solo',
+          kind: 'check',
+          title: 'En solo : le plateau d’en face',
+          only: [1],
+          body: [
+            'Combien de cartes y sont révélées ? Une à la première manche, deux à la deuxième, trois à la troisième : c’est un autre moyen de retrouver où vous en êtes.',
+            'Chacune doit porter un jeton d’Énergie. Celles où il manque sont celles que vos espions ont déjà copiées.',
+          ],
+          components: ['cartes', 'energie'],
+          ref: 'Solo Rules — p.17',
+        },
+        {
           id: 'rp5',
           kind: 'check',
           title: 'Les mains, et à qui le tour',
@@ -2381,6 +2433,18 @@ export const greenwood: Tutorial = {
             'Départ, tous en même temps : chaque Aurore retire 1 jeton de Marche ou lance 1 sort. Rien ne vous oblige à les dépenser.',
           ],
           ref: 'Phases 1-2 — pp.8-9',
+        },
+        {
+          id: 'rr1-solo',
+          kind: 'info',
+          title: 'En solo, les deux gestes à ne pas oublier',
+          only: [1],
+          body: [
+            'Au début de chaque Nuit : révélez sur le plateau d’en face autant de cartes que le numéro de la manche, et posez 1 jeton d’Énergie sur chacune.',
+            'À la fin de chaque Nuit : défaussez-les toutes et reprenez les jetons.',
+            'Entre les deux, ce plateau ne fait rien d’autre que servir de cible à vos espions.',
+          ],
+          ref: 'Solo Rules — p.17',
         },
         {
           id: 'rr2',

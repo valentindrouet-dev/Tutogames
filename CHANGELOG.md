@@ -17,6 +17,21 @@ comme complète.
 
 ---
 
+## v1.02 — 2026-12-28
+
+### Corrigé
+
+- **Le mode solo de *Greenwood* était incomplet.** La procédure du plateau de
+  l'adversaire imaginaire — révéler autant de cartes que le numéro de la
+  manche au début de chaque Nuit, y poser un jeton d'Énergie, tout défausser
+  à la fin — n'existait que dans l'aide de jeu, pas dans les étapes. Un joueur
+  solo qui suivait le tutoriel pas à pas montait le second plateau au départ
+  et ne s'en servait plus jamais : ses espions n'avaient plus de cible.
+  Cinq étapes `only: [1]` la remettent là où elle sert — à l'ouverture de la
+  Nuit, au moment de l'espion, à la fin de la Nuit, à la reprise et au rappel.
+
+---
+
 ## v1.01 — 2026-12-28 — « Greenwood »
 
 ### Ajouté
