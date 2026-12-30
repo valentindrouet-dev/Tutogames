@@ -1302,7 +1302,7 @@ export const mageknight: Tutorial = {
           "title": "Vérifiez les seize blasons",
           "body": [
             "Réunissez les seize Actions de base portant votre symbole en haut à droite. La série Ultimate de chaque héros inclut deux cartes personnelles. Gardez-les dans les seize.",
-            "Mélangez, posez la pioche à gauche et laissez une place à droite pour la défausse. Pioche cinq cartes."
+            "Mélangez, posez la pioche à gauche et laissez une place à droite pour la défausse. Piochez cinq cartes."
           ],
           "kind": "shuffle",
           "crop": {
@@ -1577,7 +1577,7 @@ export const mageknight: Tutorial = {
               },
               {
                 "label": "7 ou plus",
-                "outcome": "La clairière est accessible. Si elle te coûte toute votre main, comparez avec une halte à la mine."
+                "outcome": "La clairière est accessible. Si elle vous coûte toute votre main, comparez avec une halte à la mine."
               }
             ]
           }
@@ -2181,7 +2181,7 @@ export const mageknight: Tutorial = {
           "title": "Un tour à la fois",
           "body": [
             "Vérifiez les pioches au début du tour de leur propriétaire.",
-            "Si la tienne est vide, vous pouvez encore jouer votre main ou annoncer la fin et renoncer au tour. Si votre main et votre pioche sont vides, annoncez-la.",
+            "Si la vôtre est vide, vous pouvez encore jouer votre main ou annoncer la fin et renoncer au tour. Si votre main et votre pioche sont vides, annoncez-la.",
             "Sinon prenez le mana de clairière éventuel. Choisissez votre objectif. Ouvrez l’aide correspondante puis revenez ici."
           ],
           "kind": "action",
@@ -2338,7 +2338,7 @@ export const mageknight: Tutorial = {
           "body": [
             "Mélangez séparément toutes les cartes du fantôme et toutes vos cartes, main et défausse comprises.",
             "Vos Blessures non soignées reviennent avec elles. Laissez en place les unités et les cristaux.",
-            "Pioche jusqu’à votre limite actuelle, bonus de forteresse éventuel compris.",
+            "Piochez jusqu’à votre limite actuelle, bonus de forteresse éventuel compris.",
             "Choisissez une tactique de la nouvelle période, puis tirez-en une autre au hasard pour le fantôme. Replacez les jetons dans l’ordre croissant."
           ],
           "kind": "action",
@@ -2418,7 +2418,7 @@ export const mageknight: Tutorial = {
           "id": "aube-1",
           "title": "Ouvrez les yeux sur le terrain",
           "body": [
-            "Révélez les ruines encore cachées et les défenseurs des tours et forteresses qui te sont adjacentes.",
+            "Révélez les ruines encore cachées et les défenseurs des tours et forteresses qui vous sont adjacentes.",
             "Les forêts coûtent à nouveau 3. Retrouvez les quatre tactiques Jour encore disponibles si vous n’avez pas déjà fait votre choix.",
             "Regardez le dos de la prochaine tuile. Si elle est brune, cherchez un creux entre deux tuiles. Une pointe isolée ne suffit plus."
           ],
@@ -2436,7 +2436,7 @@ export const mageknight: Tutorial = {
           "id": "aube-2",
           "title": "Combien de pas avant la cité ?",
           "body": [
-            "Avec trois brunes restantes, il te faudra entre 2 et 6 Mouvement pour les révélations seules.",
+            "Avec trois brunes restantes, il vous faudra entre 2 et 6 Mouvement pour les révélations seules.",
             "Ajoutez les pas nécessaires pour changer de bord. N’oubliez pas qu’explorer ne déplace jamais votre héros.",
             "Rejouez la boucle du tour. À chaque brune sans cité, installez ses sites et continuez. Si le jour se termine sans cité, préparez la dernière nuit."
           ],
@@ -2487,7 +2487,7 @@ export const mageknight: Tutorial = {
           "body": [
             "Cherchez une case depuis laquelle vous pouvez poser deux tuiles brunes à la suite.",
             "Comptez deux points de Mouvement par découverte. Vérifiez chaque contact à mesure, la première peut ouvrir la seconde.",
-            "Ne longez pas un dragon au dernier pas. La provocation te ferait perdre le mouvement que vous aviez réservé."
+            "Ne longez pas un dragon au dernier pas. La provocation vous ferait perdre le mouvement que vous aviez réservé."
           ],
           "kind": "action",
           "crop": {
@@ -2504,7 +2504,7 @@ export const mageknight: Tutorial = {
           "title": "Jusqu’à la dernière carte",
           "body": [
             "Reprenez « À vous de jouer ».",
-            "Tant que votre paquet est vide mais que vous avez encore une main, vous pouvez choisir de jouer. Quand le fantôme annonce la fin, il ne te reste qu’un seul tour.",
+            "Tant que votre paquet est vide mais que vous avez encore une main, vous pouvez choisir de jouer. Quand le fantôme annonce la fin, il ne vous reste qu’un seul tour.",
             "Si vous pouvez révéler la cité durant ce dernier tour, la mission est remplie. Terminez ce tour sans en ajouter un autre."
           ],
           "kind": "action",
@@ -2718,7 +2718,7 @@ export const mageknight: Tutorial = {
           "title": "Fin du tour",
           "body": [
             "Relancez les dés utilisés. Vérifiez que votre case est légale. Défaussez les cartes jouées, rendez le mana temporaire. Appliquez votre lieu, réclamez le butin puis les niveaux.",
-            "Défausse libre des non-Blessures. Pioche jusqu’à votre limite sans recycler. Ne réduisez pas une main déjà trop grande."
+            "Défausse libre des non-Blessures. Piochez jusqu’à votre limite sans recycler. Ne réduisez pas une main déjà trop grande."
           ],
           "kind": "info",
           "crop": {
@@ -2921,7 +2921,7 @@ export const mageknight: Tutorial = {
               "term": "Fin du tour",
               "body": [
                 "Relancez les dés utilisés. Vérifiez que votre case est légale. Défaussez les cartes jouées, rendez le mana temporaire. Appliquez votre lieu, réclamez le butin puis les niveaux.",
-                "Défausse libre des non-Blessures. Pioche jusqu’à votre limite sans recycler. Ne réduisez pas une main déjà trop grande."
+                "Défausse libre des non-Blessures. Piochez jusqu’à votre limite sans recycler. Ne réduisez pas une main déjà trop grande."
               ],
               "crop": {
                 "page": 5,
