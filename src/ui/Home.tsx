@@ -17,7 +17,7 @@
 
 import { useMemo, useState } from 'react'
 import type { Mode, Tutorial } from '../engine/types'
-import { MODE_INFO, bookOf, modesOf, playerLabel, playerRange } from '../engine/types'
+import { MODE_INFO, bookOf, modesOf, playerLabel, playerRange, playersSpan } from '../engine/types'
 import type { Prefs } from '../engine/prefs'
 import { clearSave, formatClock, listSaves, type Save } from '../engine/progress'
 import { totalSteps, viewFor } from '../engine/tutorial'
@@ -120,7 +120,7 @@ export function Home({ tutorials, onStart, prefs, onOpenSettings }: Props) {
           <dl className="kv">
             <div className="kv-row"><dt>Éditeur</dt><dd>{about.publisher}</dd></div>
             <div className="kv-row"><dt>Auteur</dt><dd>{about.author}</dd></div>
-            <div className="kv-row"><dt>Joueurs</dt><dd>{about.players.min} à {about.players.max}</dd></div>
+            <div className="kv-row"><dt>Joueurs</dt><dd>{playersSpan(about.players)}</dd></div>
             <div className="kv-row"><dt>Durée du tutoriel</dt><dd>~{about.minutes} min</dd></div>
             <div className="kv-row"><dt>Version du contenu</dt><dd>v{about.contentVersion}</dd></div>
             <div className="kv-row"><dt>Source</dt><dd>{about.source.credit}</dd></div>
@@ -233,7 +233,7 @@ function GameCard({
           {/* Le bandeau de couverture porte le titre : on ne le répète pas. */}
           <span className="chip">
             <Users aria-hidden />
-            {tutorial.players.min} à {tutorial.players.max}
+            {playersSpan(tutorial.players)}
           </span>
           <span className="chip">~{tutorial.minutes} min</span>
           {/* Matériel en anglais : le drapeau prévient avant même d'ouvrir. */}
@@ -337,7 +337,7 @@ function PlayerCount({
         </div>
 
         <div className="count-summary">
-          <span className="chip chip-accent">{steps} étapes</span>
+          <span className="chip chip-accent">{steps} étape{steps > 1 ? 's' : ''}</span>
           {tutorial.players.recommended === picked && (
             <span className="chip">Conseillé pour découvrir</span>
           )}

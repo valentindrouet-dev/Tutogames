@@ -187,7 +187,7 @@ export function AidsSheet({
               <span className="aid-card-txt">
                 <span className="aid-card-title">{a.title}</span>
                 {a.lead && <span className="aid-card-lead">{a.lead}</span>}
-                <span className="aid-card-count">{count} entrées</span>
+                <span className="aid-card-count">{count} entrée{count > 1 ? 's' : ''}</span>
               </span>
               <ArrowRight aria-hidden className="aid-card-go" />
             </button>

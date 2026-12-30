@@ -4062,6 +4062,67 @@ export const mageknight: Tutorial = {
       ]
     },
     {
+      "id": "bloque",
+      "title": "Si vous bloquez",
+      "lead": "Les sept questions qu'on se pose en cours de partie solo.",
+      "icon": "moments",
+      "groups": [
+        {
+          "entries": [
+            {
+              "id": "bloc-je-n-ai-pas-de-mouveme",
+              "term": "Je n’ai pas de Mouvement",
+              "body": [
+        "Couchez deux cartes non Blessure pour entrer en plaine ou explorer depuis un bord légal."
+              ]
+            },
+            {
+              "id": "bloc-ma-pioche-est-vide",
+              "term": "Ma pioche est vide",
+              "body": [
+        "Ne remélangez rien. Au début de votre tour, annoncez la fin ou jouez votre main si elle contient encore des cartes."
+              ]
+            },
+            {
+              "id": "bloc-je-n-ai-rien-a-faire",
+              "term": "Je n’ai rien à faire",
+              "body": [
+        "Si vous avez des cartes, vous devez en jouer ou défausser au moins une pendant le tour. Le repos aide à écarter des Blessures."
+              ]
+            },
+            {
+              "id": "bloc-je-suis-bloque-par-les",
+              "term": "Je suis bloqué par les orques",
+              "body": [
+        "Approchez-vous sans longer le même jeton. Déviez votre trajet ou défiez-le depuis la case voisine."
+              ]
+            },
+            {
+              "id": "bloc-quand-changer-de-nivea",
+              "term": "Quand changer de niveau ?",
+              "body": [
+        "Avancez tout de suite la Renommée, mais prenez le niveau après les récompenses et avant de repiocher."
+              ]
+            },
+            {
+              "id": "bloc-o-va-ma-nouvelle-carte",
+              "term": "Où va ma nouvelle carte ?",
+              "body": [
+        "Au sommet de votre pioche. Les unités vont directement sous un commandement."
+              ]
+            },
+            {
+              "id": "bloc-dernier-tour",
+              "term": "Dernier tour",
+              "body": [
+        "Si le fantôme annonce, vous avez un tour. Si vous annoncez, vous renoncez au vôtre. La découverte de la cité ne prolonge pas une manche terminée."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "resultat",
       "title": "Décompte solo",
       "icon": "summary",
@@ -4094,48 +4155,5 @@ export const mageknight: Tutorial = {
       ]
     }
   ],
-  "index": [
-    {
-      "term": "Je n’ai pas de Mouvement",
-      "body": [
-        "Couchez deux cartes non Blessure pour entrer en plaine ou explorer depuis un bord légal."
-      ]
-    },
-    {
-      "term": "Ma pioche est vide",
-      "body": [
-        "Ne remélangez rien. Au début de votre tour, annoncez la fin ou jouez votre main si elle contient encore des cartes."
-      ]
-    },
-    {
-      "term": "Je n’ai rien à faire",
-      "body": [
-        "Si vous avez des cartes, vous devez en jouer ou défausser au moins une pendant le tour. Le repos aide à écarter des Blessures."
-      ]
-    },
-    {
-      "term": "Je suis bloqué par les orques",
-      "body": [
-        "Approchez-vous sans longer le même jeton. Déviez votre trajet ou défiez-le depuis la case voisine."
-      ]
-    },
-    {
-      "term": "Quand changer de niveau ?",
-      "body": [
-        "Avancez tout de suite la Renommée, mais prenez le niveau après les récompenses et avant de repiocher."
-      ]
-    },
-    {
-      "term": "Où va ma nouvelle carte ?",
-      "body": [
-        "Au sommet de votre pioche. Les unités vont directement sous un commandement."
-      ]
-    },
-    {
-      "term": "Dernier tour",
-      "body": [
-        "Si le fantôme annonce, vous avez un tour. Si vous annoncez, vous renoncez au vôtre. La découverte de la cité ne prolonge pas une manche terminée."
-      ]
-    }
-  ]
+  "index": []
 }

@@ -179,7 +179,10 @@ function sortKey(term: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/^\d+\s*[.)]\s*/, '')
+    // Un préfixe ordinal suivi d'un séparateur ne compte pas : « 3 · Forteresse »
+    // se range à F, « 1 — Prophètes de malheur » à P. Un nombre sans séparateur
+    // reste un nombre, et « 4 météorites » garde sa place sous « # ».
+    .replace(/^\d+\s*[.)·—–-]\s*/, '')
     .replace(/^(i{1,3}|iv|vi{0,3}|ix|x)\s*[.)]\s*/, '')
     .replace(/^(l|d)['\u2019]/, '')
     .replace(/^(le|la|les|un|une|des|du|de)\s+/, '')

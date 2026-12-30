@@ -6,7 +6,7 @@ Vous posez la tablette à côté de vous. Elle vous fait installer le jeu étape
 étape, puis vous accompagne pendant vos premières manches. Le matériel est
 identifié par des images découpées dans le PDF des règles officielles.
 
-**v1.04** — voir [CHANGELOG.md](CHANGELOG.md).
+**v1.05** — voir [CHANGELOG.md](CHANGELOG.md).
 
 ## Jeux disponibles
 
@@ -86,10 +86,10 @@ Deux boutons du bandeau prennent le relais une fois la partie lancée :
   Ailleurs : les cinq Mechas d'*Expeditions*, les cinq régions de *Bitoku*
   valeur de dé par valeur de dé, les onze effets spéciaux d'*Oathsworn*, les
   neuf variantes de *Frosthaven*, les quinze Menaces de *Greenwood*, les
-  quatorze sites et les dix pouvoirs ennemis de *Mage Knight*.
-  41 fiches sur les neuf jeux.
+  quatorze sites, les dix pouvoirs ennemis et les sept questions du joueur
+  bloqué de *Mage Knight*. 42 fiches sur les neuf jeux.
 - **Index** — tous les mots du jeu par ordre alphabétique, avec un champ de
-  recherche. 988 entrées sur les neuf jeux, de 69 pour *Rois de la Ruine* à 198
+  recherche. 987 entrées sur les neuf jeux, de 69 pour *Rois de la Ruine* à 197
   pour *Mage Knight*. Taper sur une ligne ouvre la fiche d'où elle vient ; les
   fiches s'empilent, et refermer la dernière rend la précédente intacte.
   Sur un jeu au matériel anglais, la recherche marche dans les deux langues :

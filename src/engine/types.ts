@@ -604,6 +604,16 @@ export function playerLabel(p: Players, n: number): string {
   return p.labels?.[n] ?? (n === 1 ? '1 joueur' : `${n} joueurs`)
 }
 
+/**
+ * La fourchette d'effectifs, telle qu'on l'écrit sur une carte de l'accueil.
+ *
+ * Un jeu qui ne se joue qu'à un effectif — *Mage Knight* et son scénario
+ * solo — n'écrit pas « 1 à 1 » mais son propre libellé, « Solo ».
+ */
+export function playersSpan(p: Players): string {
+  return p.min === p.max ? playerLabel(p, p.min) : `${p.min} à ${p.max}`
+}
+
 /** Effectifs jouables, dans l'ordre. */
 export function playerRange(p: Players): number[] {
   return Array.from({ length: p.max - p.min + 1 }, (_, i) => p.min + i)

@@ -17,6 +17,38 @@ comme complète.
 
 ---
 
+## v1.05 — 2026-12-30 — « Si vous bloquez »
+
+Trouvé en regardant le tutoriel à l'écran, pas dans le code.
+
+### Ajouté
+
+- **Une dixième aide de jeu pour *Mage Knight*, « Si vous bloquez ».** Les
+  sept questions qu'un joueur solo se pose en cours de partie — « Je n'ai pas
+  de Mouvement », « Ma pioche est vide », « Je suis bloqué par les orques » —
+  n'existaient que dans l'index. On ne les trouvait qu'en sachant les
+  chercher, au milieu de 197 entrées. Elles sont maintenant consultables
+  comme une fiche, et restent dans l'index.
+
+### Corrigé
+
+- **« 1 entrées ».** Le compteur d'une fiche d'aide ne s'accordait pas au
+  singulier. Même chose pour le compteur d'étapes de l'écran de choix.
+- **« 1 à 1 » pour un jeu solo.** *Mage Knight* est le premier jeu de la
+  collection qui ne se joue qu'à un effectif. Une carte écrit désormais le
+  libellé déclaré par le jeu — « Solo » — au lieu d'une fourchette qui n'en
+  est pas une. Nouveau `playersSpan()`, qui s'appuie sur `playerLabel()`.
+- **L'index rangeait sous « # » ce qui porte un numéro d'ordre.** « 3 ·
+  Forteresse » se cherchait sous le dièse et non sous F ; *Greenwood* avait
+  le même défaut avec « 1 — Prophètes de malheur », quinze entrées durant.
+  `sortKey()` ignore maintenant un préfixe ordinal **suivi d'un séparateur**,
+  point médian et tirets compris. Un nombre sans séparateur reste un nombre :
+  « 4 météorites » d'*Expeditions* et les « +1 » de *Bitoku* ne bougent pas.
+  Au passage, « Ruines » et « 8 · Ruines » ne font plus qu'une entrée chez
+  *Mage Knight*, d'où 197 au lieu de 198.
+
+---
+
 ## v1.04 — 2026-12-30 — « Mage Knight »
 
 ### Ajouté
