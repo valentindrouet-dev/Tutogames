@@ -1,0 +1,134 @@
+/* Guide TutoGames — feuille de style d'impression.
+   Lecture longue sur papier et à l'écran : une colonne, du contraste, et des
+   blocs de code qui ne débordent jamais. */
+
+@page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+
+html { font-size: 10.5pt; }
+body {
+  font-family: "Bitstream Charter", Charter, "Liberation Serif", serif;
+  line-height: 1.52;
+  color: #15181c;
+  margin: 0;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* ---- page de titre ------------------------------------------------- */
+.titlepage {
+  height: 238mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 13mm;
+  background: #10231a;
+  color: #f2efe6;
+  page-break-after: always;
+  border-radius: 3mm;
+  box-sizing: border-box;
+}
+.titlepage .eyebrow {
+  font-family: Inter, "Liberation Sans", sans-serif;
+  font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+  color: #d9a441; margin-bottom: 14mm;
+}
+.titlepage h1 {
+  font-size: 34pt; line-height: 1.08; margin: 0 0 6mm; font-weight: 600;
+  border: 0; padding: 0; color: #f2efe6;
+}
+.titlepage .sub {
+  font-size: 13pt; line-height: 1.4; color: #b9c9bd; margin: 0 0 18mm;
+  max-width: 125mm;
+}
+.titlepage .meta {
+  font-family: Inter, "Liberation Sans", sans-serif;
+  font-size: 9.5pt; color: #8da493; border-top: 1px solid #2d4a3a; padding-top: 5mm;
+}
+
+/* ---- titres ---------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: Inter, "Liberation Sans", sans-serif;
+  font-weight: 600; color: #10231a; page-break-after: avoid;
+  line-height: 1.22;
+}
+h1 {
+  font-size: 19pt; margin: 0 0 7mm; padding-bottom: 3mm;
+  border-bottom: 2.5px solid #d9a441;
+}
+h2 { font-size: 13.5pt; margin: 9mm 0 3mm; }
+h3 { font-size: 11.5pt; margin: 7mm 0 2.5mm; color: #2d4a3a; }
+h4 { font-size: 10.5pt; margin: 5mm 0 2mm; color: #2d4a3a; }
+
+p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+
+/* ---- listes ---------------------------------------------------------- */
+ul, ol { margin: 0 0 3.5mm; padding-left: 6mm; }
+li { margin-bottom: 1.4mm; }
+li > ul, li > ol { margin-top: 1.4mm; }
+
+/* ---- code ------------------------------------------------------------ */
+code {
+  font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  font-size: .845em;
+  background: #eef1ec;
+  padding: .05em .22em;
+  border-radius: 2px;
+  word-break: break-word;
+}
+pre {
+  background: #f6f7f4;
+  border: 1px solid #dde2d8;
+  border-left: 3px solid #2d4a3a;
+  border-radius: 3px;
+  padding: 3.2mm 4mm;
+  margin: 0 0 4mm;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: auto;
+}
+pre code {
+  background: none; padding: 0; font-size: 8.3pt; line-height: 1.45;
+  color: #1c2a22;
+}
+
+/* ---- tableaux -------------------------------------------------------- */
+table {
+  border-collapse: collapse; width: 100%; margin: 0 0 4.5mm;
+  font-size: 9pt; page-break-inside: avoid;
+  font-family: Inter, "Liberation Sans", sans-serif;
+}
+th {
+  background: #10231a; color: #f2efe6; text-align: left;
+  padding: 2mm 2.6mm; font-weight: 600; font-size: 8.6pt;
+}
+td { padding: 1.9mm 2.6mm; border-bottom: 1px solid #e2e6dd; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f7f8f5; }
+
+/* ---- citations : les règles fortes du guide -------------------------- */
+blockquote {
+  margin: 0 0 4mm; padding: 3mm 4mm;
+  background: #fdf6e6;
+  border-left: 3px solid #d9a441;
+  page-break-inside: avoid;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+hr { border: 0; border-top: 1px solid #dde2d8; margin: 6mm 0; }
+
+a { color: #2d4a3a; text-decoration: none; }
+strong { font-weight: 600; color: #0d1a13; }
+
+/* ---- sommaire -------------------------------------------------------- */
+#TOC { page-break-after: always; }
+#TOC > ul { list-style: none; padding-left: 0; font-family: Inter, "Liberation Sans", sans-serif; }
+#TOC > ul > li { margin-bottom: 2.4mm; font-weight: 600; font-size: 10.5pt; }
+#TOC ul ul { list-style: none; padding-left: 5mm; font-weight: 400; font-size: 9.3pt; }
+#TOC ul ul li { margin-bottom: .9mm; color: #40504a; }
+#TOC ul ul ul { display: none; }
+
+/* Chaque grande section s'ouvre sur une page neuve. Le premier h1 est celui du
+   sommaire, qui suit déjà la page de titre. */
+h1 { page-break-before: always; }
+#TOC h1, .titlepage h1 { page-break-before: auto; }

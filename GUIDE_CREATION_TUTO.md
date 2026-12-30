@@ -22,13 +22,15 @@ src/games/      un fichier par jeu — tout le contenu est ici
 games/          les pages de règles ingérées et leurs découpes, à la racine du dépôt
 ```
 
-Un jeu propose **trois modes**, et c'est le même fichier qui les porte tous :
+Un jeu propose jusqu'à **cinq modes**, et c'est le même fichier qui les porte
+tous :
 
 | Mode | Bouton | Pour qui | Ce qu'il montre |
 |---|---|---|---|
 | `tuto` | 1re Partie | On découvre le jeu | Tout : matériel, mise en place, tour joué pas à pas |
-| `setup` | Mise en Place | On connaît le jeu | Les seuls chapitres de mise en place, sans vignettes ni conseils |
+| `partie` | Partie | On veut jouer maintenant | Une partie entière menée de bout en bout, sans leçon (§ Étape 10 bis) |
 | `reprise` | Reprendre | On remonte une partie déjà commencée | La remise en place d'une sauvegarde, ou le contrôle d'une table laissée en plan |
+| `setup` | Mise en Place | On connaît le jeu | Les seuls chapitres de mise en place, sans vignettes ni conseils |
 | `recap` | Règles | On y a joué il y a longtemps | Les règles dans l'ordre, résumées |
 
 **Un mode qu'aucun chapitre ne déclare n'apparaît pas.** Un jeu sans règles de
@@ -542,21 +544,21 @@ Découpage recommandé, éprouvé sur Nemesis :
 
 **La volumétrie se cale sur le livret, pas sur un chiffre.** Comptez à peu
 près **trois à quatre étapes par page de règles**, hors pages d'histoire, de
-matériel et d'annexes de contenu. C'est ce qui donne, sur les sept tutoriels :
+matériel et d'annexes de contenu. C'est ce qui donne, sur les huit tutoriels :
 
 | Jeu | Pages de règles | Étapes (1ʳᵉ partie) | Aides de jeu |
 |---|---|---|---|
 | *Expeditions* | 16 | 49 | 4 |
 | *Greenwood* | 32 | 71 | 6 |
-
-*Greenwood* ajoute 67 étapes de partie guidée, qui ne comptent pas dans cette
-volumétrie : elles ne couvrent pas de pages de règles, elles les rejouent.
-| *Rois de la Ruine* | 44 | 85 | 2 |
 | *Bitoku* | 32 | 84 | 5 |
+| *Rois de la Ruine* | 44 | 85 | 2 |
 | *Nemesis* | 28 | 91 | 6 |
 | *Tainted Grail* | 24 | 98 | 4 |
 | *Frosthaven* | 84 | 110 | 2 |
 | *Oathsworn* | 55 (deux livrets) | 147 | 3 |
+
+*Greenwood* ajoute 67 étapes de partie guidée, qui ne comptent pas dans cette
+volumétrie : elles ne couvrent pas de pages de règles, elles les rejouent.
 
 En dessous, on survole ; très au-dessus, on abandonne avant la fin. Un livret
 énorme déborde forcément : on accepte alors qu'une partie de la référence
@@ -1117,7 +1119,7 @@ alimenté par `voPrintedIn`). Un joueur avec la boîte anglaise devant lui tape
 « surgery » et tombe sur « Bloc opératoire ». C'est gratuit — **à condition que
 le glossaire VO contienne le terme**. Voir l'encadré ci-dessous.
 
-Après écriture, comptez. Sur les sept tutoriels, l'index va de **69 entrées**
+Après écriture, comptez. Sur les huit tutoriels, l'index va de **69 entrées**
 (*Rois de la Ruine*, dont le livret tient dans une page de résumé) à **181**
 (*Nemesis*, avec ses 25 salles). Beaucoup moins que le jeu ne le mérite veut
 dire que les aides de jeu sont trop maigres.
