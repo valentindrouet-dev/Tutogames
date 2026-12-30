@@ -17,6 +17,58 @@ comme complète.
 
 ---
 
+## v1.04 — 2026-12-30 — « Mage Knight »
+
+### Ajouté
+
+- **Neuvième tutoriel : *Mage Knight Ultimate*.** Le scénario solo
+  « Première reconnaissance », de la boîte fermée au décompte : 16 chapitres,
+  92 étapes, 24 fiches de matériel, 9 aides de jeu et 198 entrées d'index —
+  l'index le plus fourni de la collection. 57 découpes rendues depuis le PDF
+  des règles. Le jeu a aussi sa **partie guidée** (54 étapes), le deuxième
+  après *Greenwood*.
+- **Neuf aides de jeu** là où aucun autre jeu n'en a plus de six : le tour et
+  le joueur fantôme, l'exploration, les quatorze sites de la côte à la cité,
+  le recrutement et les soins, le combat en quatre temps, les dix pouvoirs
+  ennemis, la progression, les cartes et le mana, et le décompte solo.
+
+### Corrigé
+
+- **Tout le tutoriel passe au vouvoiement.** Le module arrivait au tutoiement :
+  390 pronoms et possessifs, et surtout près de 250 impératifs au singulier.
+  Les huit autres jeux vouvoient ; les deux voix dans la même application
+  s'entendaient. Conversion complète, accords compris — impératifs
+  (`Place` → `Placez`), pronoms accolés (`blesse-la` → `blessez-la`),
+  inversions (`as-tu` → `avez-vous`) et élisions (`tu n'as` → `vous n'avez`).
+- **Les corps d'étape étaient deux fois trop denses.** Médiane de 163
+  caractères contre 81 à 129 pour les autres jeux, et jusqu'à 296. Les 70
+  lignes concernées ont été coupées aux frontières de phrase, sans un mot
+  changé : 174 lignes deviennent 219 pour exactement les mêmes 28 495
+  caractères. Médiane à 136, maximum à 190.
+- **La portée du tutoriel était presque vide** : deux lignes couvertes et deux
+  écartées, contre une quinzaine ailleurs. Réécrite d'après ce que les
+  chapitres et les aides traitent réellement.
+- **Les renvois au livret imprimé** portent désormais tous le même préfixe,
+  `Livret de règles · …`, pour qu'on les distingue des renvois au PDF fourni
+  (`Guide · p. N`).
+- **Le tableau des jeux du README** était resté sur des comptes d'avant la V2,
+  et *Greenwood* n'y avait jamais été ajouté. Il est recalculé par
+  `nominalSteps()`, le compteur que l'application elle-même affiche, et gagne
+  la colonne « Partie ». Crédits de *Greenwood* et de *Mage Knight* ajoutés.
+
+### Guide
+
+- **La collection vouvoie** : règle inscrite au §3, avec le détail de ce que
+  coûte une conversion après coup. C'est l'écart qui a demandé le plus de
+  travail sur ce module, et le guide ne le disait nulle part.
+- **La longueur d'une ligne de `body` est chiffrée** : 190 caractères au
+  maximum, 110 en médiane, trois à cinq lignes par étape. « Deux lignes à
+  l'écran » ne se vérifiait pas.
+- **Un `ref` vers un document non fourni** se nomme sans numéro de page,
+  plutôt que d'en inventer un.
+
+---
+
 ## v1.03 — 2026-12-28 — « Partie guidée »
 
 ### Ajouté

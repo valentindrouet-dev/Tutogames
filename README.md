@@ -6,21 +6,23 @@ Vous posez la tablette à côté de vous. Elle vous fait installer le jeu étape
 étape, puis vous accompagne pendant vos premières manches. Le matériel est
 identifié par des images découpées dans le PDF des règles officielles.
 
-**v0.22** — voir [CHANGELOG.md](CHANGELOG.md).
+**v1.04** — voir [CHANGELOG.md](CHANGELOG.md).
 
 ## Jeux disponibles
 
-| Jeu | Éditeur | Joueurs | 1re Partie | Reprendre | Mise en Place | Règles |
-|---|---|---|---|---|---|---|
-| Nemesis 🇬🇧 | Awaken Realms | 1 à 5 | 65 étapes | 6 | 21 | 7 |
-| Tainted Grail : La Chute d'Avalon | Awaken Realms | 1 à 4 | 92 étapes | 13 | 22 | 8 |
-| Tainted Grail : Rois de la Ruine | Awaken Realms | 1 à 4 | 82 étapes | 12 | 14 | 11 |
-| Expeditions : Après Scythe | Stonemaier / Matagot | 1 à 5 | 43 étapes | 6 | 13 | 8 |
-| Frosthaven 🇬🇧 | Cephalofair Games | 1 à 4 | 106 étapes | 13 | 17 | 17 |
-| Bitoku | Devir / IELLO | 1 à 4 | 81 étapes | 8 | 23 | 11 |
-| Oathsworn : Into the Deepwood 🇬🇧 | Shadowborne Games | 1 à 4 | 144 étapes | 13 | 32 | 15 |
+| Jeu | Éditeur | Joueurs | 1re Partie | Partie | Reprendre | Mise en Place | Règles |
+|---|---|---|---|---|---|---|---|
+| Nemesis 🇬🇧 | Awaken Realms | 1 à 5 | 91 étapes | — | 6 | 21 | 9 |
+| Tainted Grail : La Chute d'Avalon | Awaken Realms | 1 à 4 | 98 étapes | — | 13 | 22 | 8 |
+| Tainted Grail : Rois de la Ruine | Awaken Realms | 1 à 4 | 85 étapes | — | 12 | 14 | 11 |
+| Expeditions : Après Scythe | Stonemaier Games / Matagot | 1 à 5 | 49 étapes | — | 6 | 13 | 8 |
+| Frosthaven 🇬🇧 | Cephalofair Games | 1 à 4 | 110 étapes | — | 13 | 17 | 17 |
+| Bitoku | Devir / IELLO | 1 à 4 | 84 étapes | — | 8 | 23 | 11 |
+| Oathsworn : Into the Deepwood 🇬🇧 | Shadowborne Games | 1 à 4 | 147 étapes | — | 13 | 32 | 15 |
+| Greenwood 🇬🇧 | Feuerland Spiele | 1 à 4 | 70 étapes | 59 | 5 | 13 | 7 |
+| Mage Knight Ultimate | WizKids · Intrafin | 1 | 80 étapes | 54 | 2 | 22 | 10 |
 
-## Quatre façons d'ouvrir un jeu
+## Cinq façons d'ouvrir un jeu
 
 - **1re Partie** — vous ne connaissez pas le jeu. On installe et on joue, pas à
   pas, matériel identifié par les images des règles.
@@ -33,7 +35,7 @@ identifié par des images découpées dans le PDF des règles officielles.
   dans l'ordre, résumés.
 - **Partie** — l'écran mène une partie entière, du premier geste au décompte.
   Pas de leçon : à chaque écran, une chose à faire. Seuls les jeux dont les
-  manches sont assez cadrées en ont un ; pour l'instant, *Greenwood*.
+  manches sont assez cadrées en ont un : *Greenwood* et *Mage Knight*.
 
 ### Les termes en anglais
 
@@ -83,11 +85,12 @@ Deux boutons du bandeau prennent le relais une fois la partie lancée :
   moments spéciaux, et le résumé des règles de la dernière page du livret.
   Ailleurs : les cinq Mechas d'*Expeditions*, les cinq régions de *Bitoku*
   valeur de dé par valeur de dé, les onze effets spéciaux d'*Oathsworn*, les
-  neuf variantes de *Frosthaven*, les quinze Menaces de *Greenwood*.
-  32 fiches sur les huit jeux.
+  neuf variantes de *Frosthaven*, les quinze Menaces de *Greenwood*, les
+  quatorze sites et les dix pouvoirs ennemis de *Mage Knight*.
+  41 fiches sur les neuf jeux.
 - **Index** — tous les mots du jeu par ordre alphabétique, avec un champ de
-  recherche. 790 entrées sur les huit jeux, de 69 pour *Rois de la Ruine* à 181
-  pour *Nemesis*. Taper sur une ligne ouvre la fiche d'où elle vient ; les
+  recherche. 988 entrées sur les neuf jeux, de 69 pour *Rois de la Ruine* à 198
+  pour *Mage Knight*. Taper sur une ligne ouvre la fiche d'où elle vient ; les
   fiches s'empilent, et refermer la dernière rend la précédente intacte.
   Sur un jeu au matériel anglais, la recherche marche dans les deux langues :
   taper « surgery » sort « Bloc opératoire ».
@@ -227,5 +230,13 @@ Tainted Grail : Rois de la Ruine est un jeu de Krzysztof Piskorski et Marcin
 françaises.
 Oathsworn : Into the Deepwood est un jeu de Jamie Jolly édité par Shadowborne
 Games ; le tutoriel est une traduction de ses deux livrets anglais, le « Story
-Rule Book » et l'« Encounter Rule Book ». Les glossaires VO citent les livrets anglais de Nemesis, de
-Frosthaven et d'Oathsworn.
+Rule Book » et l'« Encounter Rule Book ».
+Greenwood est un jeu de Manolis Zachariadis et Christos Giannakoulas édité par
+Feuerland Spiele ; le jeu se joue en français, mais les illustrations du
+tutoriel viennent du livret anglais, faute d'un PDF français exploitable.
+Mage Knight est un jeu de Vlaada Chvátil édité par WizKids et distribué par
+Intrafin ; le tutoriel s'appuie sur les règles françaises de l'édition
+Ultimate et sur le scénario solo « Première reconnaissance ».
+
+Les glossaires VO citent les livrets anglais de Nemesis, de Frosthaven,
+d'Oathsworn et de Greenwood.

@@ -544,12 +544,13 @@ Découpage recommandé, éprouvé sur Nemesis :
 
 **La volumétrie se cale sur le livret, pas sur un chiffre.** Comptez à peu
 près **trois à quatre étapes par page de règles**, hors pages d'histoire, de
-matériel et d'annexes de contenu. C'est ce qui donne, sur les huit tutoriels :
+matériel et d'annexes de contenu. C'est ce qui donne, sur les neuf tutoriels :
 
 | Jeu | Pages de règles | Étapes (1ʳᵉ partie) | Aides de jeu |
 |---|---|---|---|
 | *Expeditions* | 16 | 49 | 4 |
 | *Greenwood* | 32 | 71 | 6 |
+| *Mage Knight* | 22 | 81 | 9 |
 | *Bitoku* | 32 | 84 | 5 |
 | *Rois de la Ruine* | 44 | 85 | 2 |
 | *Nemesis* | 28 | 91 | 6 |
@@ -557,8 +558,14 @@ matériel et d'annexes de contenu. C'est ce qui donne, sur les huit tutoriels :
 | *Frosthaven* | 84 | 110 | 2 |
 | *Oathsworn* | 55 (deux livrets) | 147 | 3 |
 
-*Greenwood* ajoute 67 étapes de partie guidée, qui ne comptent pas dans cette
-volumétrie : elles ne couvrent pas de pages de règles, elles les rejouent.
+*Greenwood* ajoute 67 étapes de partie guidée et *Mage Knight* 55, qui ne
+comptent pas dans cette volumétrie : elles ne couvrent pas de pages de règles,
+elles les rejouent.
+
+*Mage Knight* est le cas d'un livret court mais dense : 22 pages seulement,
+et pourtant neuf aides de jeu, parce que le jeu demande en partie une
+référence permanente sur le combat, les pouvoirs ennemis et les quatorze
+sites. Peu de pages ne veut pas dire peu d'aides.
 
 En dessous, on survole ; très au-dessus, on abandonne avant la fin. Un livret
 énorme déborde forcément : on accepte alors qu'une partie de la référence
@@ -774,11 +781,37 @@ n'auriez pas dite à l'oral n'a rien à faire à l'écran.
 Ces règles viennent du cahier des charges : *pas de texte inutile qui répète ce
 que des boutons clairs peuvent vouloir dire.*
 
+**La collection vouvoie.** « Mélangez les tuiles », « vous piochez trois
+cartes », « votre pioche ». Jamais de tutoiement, et surtout jamais les deux
+dans un même tutoriel : le joueur entend tout de suite qu'on a changé de voix.
+La règle porte sur tout le texte visible — titres, `body`, `warn`, `tip`,
+aides de jeu, index, options de `choice` — y compris les impératifs
+(« Placez », pas « Place ») et les formes interrogatives inversées
+(« Que voyez-vous ? », pas « Que vois-tu ? »).
+
+> **Convertir un tutoriel écrit au tutoiement coûte cher.** Les pronoms et les
+> possessifs se remplacent mécaniquement, mais pas les verbes : il faut
+> reprendre chaque impératif (`Fais` → `Faites`, `Choisis` → `Choisissez`,
+> `Révèle` → `Révélez`), chaque accord derrière le sujet (`tu as` → `vous
+> avez`, `tu n'en vois aucune` → `vous n'en voyez aucune`), chaque pronom
+> accolé (`blesse-la` → `blessez-la`) et chaque inversion (`as-tu` →
+> `avez-vous`). Une recherche sur « tu », « ton », « ta », « tes » et « toi »
+> ne suffit pas : elle laisse passer les impératifs, qui sont les plus
+> nombreux. Écrivez au « vous » dès la première ligne.
+
 **Le titre est un impératif court.** « Mélangez les tuiles Salle "2" », pas
 « Dans cette étape, vous allez mélanger… ». Beaucoup de joueurs ne liront que ça.
 
 **Une ligne de `body` = une action ou un fait.** Jamais de paragraphe. Si une
-ligne dépasse deux lignes à l'écran, coupez-la en deux.
+ligne dépasse deux lignes à l'écran, coupez-la en deux. En chiffres, pour
+pouvoir le vérifier : **190 caractères au maximum**, autour de **110 en
+médiane**. Une étape porte le plus souvent **trois à cinq lignes**. Deux
+phrases par ligne, c'est déjà beaucoup ; trois, c'est un paragraphe déguisé.
+
+> Une ligne trop longue ne se réécrit pas, elle se coupe : une phrase par
+> fait, dans l'ordre où elles sont. Le texte ne change pas, seule la frontière
+> des lignes bouge. Vérifiez après coup que le texte recollé est identique
+> à l'original, sinon c'est que vous avez réécrit sans le vouloir.
 
 **Ne répétez jamais le bouton.** Le bouton principal dit déjà « Fait » ou
 « Compris ». N'écrivez pas « cliquez sur Suivant quand c'est fait ».
@@ -792,6 +825,11 @@ maximum.
 saute tous les `tip`.
 
 **`ref` renvoie aux règles officielles.** Format : `'Mise en place, étape 8 — p.6'`.
+Quand la règle citée se trouve dans un document que le module ne fournit pas —
+le livret imprimé de la boîte, une annexe absente du PDF — nommez ce document
+et la section, **sans numéro de page** : `'Livret de règles · Joueur fantôme'`.
+Un numéro de page inventé est pire qu'un renvoi sans page, parce que le joueur
+y va.
 C'est ce qui permet au joueur d'aller vérifier, et à vous de maintenir le
 tutoriel quand une réédition change la pagination.
 
@@ -1119,10 +1157,11 @@ alimenté par `voPrintedIn`). Un joueur avec la boîte anglaise devant lui tape
 « surgery » et tombe sur « Bloc opératoire ». C'est gratuit — **à condition que
 le glossaire VO contienne le terme**. Voir l'encadré ci-dessous.
 
-Après écriture, comptez. Sur les huit tutoriels, l'index va de **69 entrées**
-(*Rois de la Ruine*, dont le livret tient dans une page de résumé) à **181**
-(*Nemesis*, avec ses 25 salles). Beaucoup moins que le jeu ne le mérite veut
-dire que les aides de jeu sont trop maigres.
+Après écriture, comptez. Sur les neuf tutoriels, l'index va de **69 entrées**
+(*Rois de la Ruine*, dont le livret tient dans une page de résumé) à **198**
+(*Mage Knight*, avec ses quatorze sites et ses dix pouvoirs ennemis).
+Beaucoup moins que le jeu ne le mérite veut dire que les aides de jeu sont
+trop maigres.
 
 ### Hors livret : signaler ce qui ne vient pas du PDF
 
@@ -1215,6 +1254,7 @@ créditer la source ; il est affiché au joueur dans la fiche du jeu.
 
 | Date | Version app | Modification |
 |---|---|---|
+| 2026-12-30 | v1.04 | Neuvième tutoriel, *Mage Knight Ultimate*, écrit à partir de ce guide par un autre agent. Trois manques du guide que ce module a révélés : la collection **vouvoie**, et le dire après coup coûte une conversion complète des impératifs et des accords, pas un remplacement de pronoms ; la longueur d'une ligne de `body` est désormais **chiffrée** (190 caractères au maximum, 110 en médiane, trois à cinq lignes par étape) au lieu de « deux lignes à l'écran » ; un `ref` vers un document non fourni se **nomme sans numéro de page**. Volumétrie : *Mage Knight* montre qu'un livret court (22 pages) peut demander neuf aides de jeu. |
 | 2026-09-03 | v0.01 | Création du guide, en même temps que le tutoriel Nemesis. |
 | 2026-09-03 | v0.02 | Ajout de `npm run extract` (images intégrées + régions d'encre) en amont du Studio, et de la section « Publication ». |
 | 2026-09-03 | v0.05 | Les visuels vivent dans `games/` à la racine (plus `public/`). Ajout de `npm run crops` (étape 5c) et du niveau « fichier dédié » dans le tableau de dégradation. Publication depuis la branche, build automatique. |
